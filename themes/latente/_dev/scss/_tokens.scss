@@ -1,0 +1,13 @@
+@font-face { font-family: Archivo; src: url('../fonts/archivo.woff2') format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+:root {
+  --ink: #12281f; --ink-2: #41554b; --line: #c3d1ca; --line-strong: #6f847a;
+  --paper: #fff; --mist: #edf3f0; --lum: #f1f9fd; --sky: #bfdceb;
+  --red: #c4321b; --red-d: #98230f; --red-l: #ff8a70;
+  --s1: .25rem; --s2: .5rem; --s3: .75rem; --s4: 1rem; --s6: 1.5rem; --s8: 2rem; --s12: 3rem; --s16: 4rem; --s24: 6rem;
+  --r: 6px;
+  --t-sm: .9375rem; --t-md: 1.0625rem; --t-lg: 1.25rem; --t-xl: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem); --t-2xl: clamp(2.125rem, 1.4rem + 3.1vw, 3.75rem);
+}
+.tone-green { --t: #3f9a72; --ts: #1f5f45; --tt: #0b1c15; } .tone-red { --t: #d9472b; --ts: #8d2412; --tt: #fff; }
+.tone-violet { --t: #8d7cc4; --ts: #51418a; --tt: #140d2b; } .tone-sun { --t: #f0bd3c; --ts: #b5731a; --tt: #2b1c04; }
+.tone-pink { --t: #ee9fae; --ts: #b34d64; --tt: #35101a; } .tone-ink { --t: #34423c; --ts: #15201b; --tt: #fff; }
+.tone-stone { --t: #b9c3be; --ts: #6c7a73; --tt: #12281f; } .tone-sky { --t: #6db3d1; --ts: #28698a; --tt: #06212e; }

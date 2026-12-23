@@ -1,0 +1,16 @@
+{
+  "name": "latente-prototype",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Prototype de refonte e-commerce argentique, structure de thème PrestaShop (Smarty + SCSS)",
+  "scripts": {
+    "build": "sass --no-source-map --style=compressed themes/latente/_dev/scss/theme.scss themes/latente/assets/css/theme.css",
+    "watch": "sass --no-source-map --watch themes/latente/_dev/scss/theme.scss themes/latente/assets/css/theme.css",
+    "start": "php -S localhost:8080 -t public public/index.php"
+  },
+  "devDependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "axe-core": "^4.14.1",
+    "sass": "^2.3.0"
+  }
+}

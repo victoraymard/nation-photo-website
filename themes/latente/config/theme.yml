@@ -1,0 +1,9 @@
+name: latente
+display_name: Latente
+version: 0.1.0
+meta:
+  compatibility: { from: 8.0.0, to: ~ }
+  available_layouts:
+    layout-full-width: { name: Pleine largeur, description: Gabarit unique du prototype }
+theme_settings:
+  default_layout: layout-full-width

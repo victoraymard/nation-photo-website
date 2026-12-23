@@ -1,0 +1,7 @@
+{
+ "nation":{"name":"Nation","address":"26 place de la Nation","city":"75012 Paris","source":"https://www.nationphoto.com/en/content/6-paris-nation-shop"},
+ "monge":{"name":"Monge","address":"56 rue Monge","city":"75005 Paris","source":"https://www.nationphoto.com/en/content/29-paris-monge-shop"},
+ "lamartine":{"name":"Lamartine","address":"46 rue Lamartine","city":"75009 Paris","source":"https://www.nationphoto.com/en/content/30-paris-lamartine-shop"},
+ "halles":{"name":"Les Halles","address":"12 rue des Halles","city":"75001 Paris","source":"https://www.nationphoto.com/en/content/7-paris-les-halles-shop"},
+ "lyon":{"name":"Lyon","address":"29 rue Jarente","city":"69002 Lyon","source":"https://www.nationphoto.com/en/content/32-lyon-shop"}
+}

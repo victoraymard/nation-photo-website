@@ -1,0 +1,2 @@
+{extends file='layouts/layout-full-width.tpl'}
+{block name='content'}<div class="wrap"><header class="cat-head"><h1>Cinq comptoirs</h1><p>Adresses réelles des boutiques Nation Photo, utilisées comme référence dans ce prototype. Vérifiez les horaires sur leur page avant de vous déplacer.</p></header><ul class="shops">{foreach $shops as $s}<li><h2>{$s.name}</h2><address>{$s.address}<br>{$s.city}</address><a href="{$s.source}" rel="noopener">Horaires et accès<span class="vh"> de la boutique {$s.name}</span></a></li>{/foreach}</ul></div>{/block}

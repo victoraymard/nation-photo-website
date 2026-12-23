@@ -1,0 +1,9 @@
+{extends file='layouts/layout-full-width.tpl'}
+{block name='content'}<div class="wrap prose"><header class="cat-head"><h1>Aide</h1><p>Les questions qui reviennent avant de poster un film.</p></header>
+<details open><summary>Comment envoyer mes films ?</summary><p>Les consignes et l’étiquette s’affichent dès la fin de la commande. Collez l’étiquette sur une enveloppe à bulles, écrivez votre nom et votre numéro de commande au dos, puis postez. Comptez 4 films par enveloppe.</p></details>
+<details><summary>Combien de temps faut-il ?</summary><p>Quatre jours ouvrés au labo pour un traitement standard, 48 heures en express. Les traitements manuels demandent environ une semaine ouvrée. Prévoyez plus long autour des fêtes et après l’été.</p></details>
+<details><summary>Et si ma pellicule est vierge ?</summary><p>Le montant vous revient en avoir valable un an, moins 3 € de traitement.</p></details>
+<details><summary>Comment mes négatifs sont-ils rendus ?</summary><p>En bandes de 4 vues par défaut. Vous pouvez demander un rouleau non coupé pendant la commande.</p></details>
+<details id="autres-formats"><summary>J’ai un film 110, un plan-film ou un Super 8</summary><p>Ces formats suivent un parcours particulier, qui n’est pas chiffré dans ce prototype. <a href="https://www.nationphoto.com/fr/parcours-argentique" rel="noopener">Le parcours expert de Nation Photo</a> les prend en charge.</p></details>
+<details><summary>Puis-je retourner un achat ?</summary><p>Oui, sous 14 jours après réception, dans son emballage d’origine non ouvert. Les frais de retour sont à votre charge, sauf erreur du labo.</p></details>
+<p class="source">Conditions résumées d’après la <a href="https://www.nationphoto.com/en/content/18-faq" rel="noopener">FAQ de Nation Photo</a>, consultée le {$checked}.</p></div>{/block}
