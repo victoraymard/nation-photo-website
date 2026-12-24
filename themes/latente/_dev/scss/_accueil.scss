@@ -64,13 +64,14 @@ html:not(.js) .promise { #rev, .reveal__bar::after { display: none; } }
   &__more { border-top: 3px solid var(--ink); padding: var(--s6) 0 var(--sec); a { font-weight: 700; display: inline-flex; align-items: center; min-height: 2.75rem; } } }
 
 // Au survol du nom, le polaroid de la boutique glisse depuis le bord de l'écran le plus proche du curseur (--from, posé par theme.js)
-// et s'arrête sous sa boîte, le haut glissé derrière elle. Ordre des couches : store, boîtes, polaroids. Pas de survol au doigt, donc rien sur mobile.
+// et s'arrête sous sa boîte, le haut glissé derrière elle. Ordre des couches : store, puis boîtes (ligne d'horaires comprise) et section suivante, puis polaroids tout en dessous. Pas de survol au doigt, donc rien sur mobile.
 .front { overflow-x: clip; &__polas { display: none; } }
 @media (hover: hover) and (min-width: 56.01rem) {
-  .front__awning { z-index: 3; } .front__row { position: relative; }
-  .front__shops { position: relative; z-index: 2; border-bottom: 3px solid var(--ink); h3 { width: fit-content; } } .front__more { border-top: 0; }
+  .front__awning { z-index: 3; } .front__row { position: relative; margin-bottom: max(var(--sec), 13.5rem); }
+  .front__shops { position: relative; z-index: 2; border-bottom: 3px solid var(--ink); h3 { width: fit-content; } }
+  .front__more { position: relative; z-index: 2; padding: .5rem var(--s6); border: 3px solid var(--ink); border-top: 0; background: #fff; } .front + .night { z-index: 2; }
   .front__polas { position: absolute; z-index: 1; inset: 100% 0 auto; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); justify-items: center; height: 0; pointer-events: none; }
-  .front__pola { width: 14.5rem; height: max-content; margin: -1.1rem -2rem 0; padding: .7rem .7rem .6rem; background: #fff; box-shadow: 0 1px 2px rgba(20, 20, 20, .3), 0 16px 30px -10px rgba(20, 20, 20, .55);
+  .front__pola { width: 12.75rem; height: max-content; margin: -1.1rem -2rem 0; padding: .7rem .7rem .6rem; background: #fff; box-shadow: 0 1px 2px rgba(20, 20, 20, .3), 0 16px 30px -10px rgba(20, 20, 20, .55);
     // Retour : départ et arrivée en douceur
     --out: .6s cubic-bezier(.65, 0, .35, 1); visibility: hidden; translate: var(--from, -100vw) 0; rotate: -14deg; transition: translate var(--out), rotate var(--out), visibility 0s .6s; &.is-right { rotate: 14deg; }
     // Arrivée : vite, puis freinage

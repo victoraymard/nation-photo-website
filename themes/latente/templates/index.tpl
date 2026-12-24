@@ -47,8 +47,8 @@
   <div class="front__awning" aria-hidden="true"><i></i></div>
   <div class="wrap">
     <div class="front__row"><ul class="front__shops">{foreach $shops as $k => $s}<li><h3>{$s.name}</h3><p class="front__a">{$s.address}<span class="front__c">,</span><br> {$s.city}</p><p class="front__h">{$s.hours}</p><a href="/content/boutiques#{$k}">Voir la boutique<span class="vh"> {$s.name}</span></a></li>{/foreach}</ul>
-    <div class="front__polas" aria-hidden="true">{foreach $shops as $k => $s}<figure class="front__pola"><img src="/themes/latente/assets/photos/boutiques/{$k}.jpg" width="300" height="246" alt="" loading="lazy"><figcaption>{$s.name}</figcaption></figure>{/foreach}</div></div>
     <p class="front__more"><span class="front__hs">De 10 h à 19 h 30, 19 h à Lyon.</span> Ouvert du lundi au samedi. Photos d’identité sans rendez-vous à Nation, Les Halles et Monge. <a href="/content/boutiques">Préparer ma visite</a></p>
+    <div class="front__polas" aria-hidden="true">{foreach $shops as $k => $s}<figure class="front__pola"><img src="/themes/latente/assets/photos/boutiques/{$k}.jpg" width="300" height="246" alt="" loading="lazy"><figcaption>{$s.name}</figcaption></figure>{/foreach}</div></div>
   </div>
 </section>
 
