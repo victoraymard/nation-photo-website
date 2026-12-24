@@ -62,6 +62,7 @@ Lecture de la page d'accueil de nationphoto.com, le 23 décembre 2026.
 | Les catégories en photo | Trois entrées : pellicule, tirages, shop. Le développement n'apparaît que dans l'ouverture |
 | Les cinq étapes | Conservées, avec les délais et les prix au même endroit. Le bouton de commande conclut la carte des prix, les tarifs restent en lien |
 | Les tirages façon polaroïd | Trois images, chacune liée à la fiche de son film (format écrit), et un bouton vers les trois questions |
+| Les photos des cinq façades | Au survol du nom d'une boutique, le polaroïd de sa façade se pose sous la boîte, par-dessus le bord de la barre d'horaires et sans en cacher le texte. Il traverse l'écran, d'où deux durées propres : 0,7 s à l'arrivée, 0,6 s au retour. Rien au doigt : la photo est un plus, jamais une information |
 | La note eKomi, les adresses, les questions fréquentes, « Un service en or » | La note a son propre bandeau noir, sous l'ouverture ; le reste est regroupé |
 | L'offre de première commande, cachée dans le carrousel | Bloc fixe, avec ses conditions |
 
