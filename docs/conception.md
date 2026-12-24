@@ -85,6 +85,18 @@ Sur mobile, une idée par écran : une phrase dans l'ouverture, le tirage posé 
 
 Les quatre pictos du site actuel (rapide, RSE, livraison, paiement) ne sont pas repris sur l'accueil. La livraison et le paiement rassurent dans le panier et à la commande ; les moyens de paiement figurent aussi au pied de page. L'engagement RSE se lit, preuves à l'appui, sur la page À propos. À confirmer : livraison en 24 à 48 h et liste des moyens de paiement, repris du bandeau du site actuel.
 
+## Panier et commande
+
+Corrections issues de la relecture design du 24 décembre 2026 :
+
+- un prix inconnu ne devient jamais un total ferme : « Total provisoire » ou « Sur devis », avec le rappel que rien ne démarre sans accord ;
+- pas d'adresse ni de frais de retour quand il n'y a rien à renvoyer ;
+- une quantité modifiée est toujours prise en compte ;
+- les consignes suivent le format confié, pour qu'un jetable ne soit jamais ouvert ;
+- le panier et la confirmation disent que les photos à tirer n'ont pas été envoyées, tant que l'envoi n'est pas branché.
+
+Choix maintenu : à l'identification, la création de compte reste en premier et la commande en invité en dernier. À observer pendant le test utilisateur.
+
 ## Shop
 
 - Rayon : un seul niveau pour le type (onglets), une ligne pour affiner et trier. Chaque choix s'applique aussitôt ; seules les options qui donnent un résultat sont proposées, avec leur nombre. Tout fonctionne sans JavaScript.
@@ -93,6 +105,12 @@ Les quatre pictos du site actuel (rapide, RSE, livraison, paiement) ne sont pas 
 - Ajout au panier sans quitter la page, avec accès direct au panier.
 - Les auteurs des photos ne figurent plus sur les fiches : ils restent sur `/content/credits`, lié depuis le pied de page. Les licences CC BY exigent cette mention tant que ces photos sont utilisées.
 - La source de chaque prix reste dans `data/products.json`.
+
+## Page introuvable
+
+« Film vierge » : la page 404 montre un film développé sans image, c'est-à-dire une bande orange, avec les vues numérotées 4, 0 et 4. La phrase en dessous dit clairement qu'il s'agit d'une page introuvable, pour ne pas laisser croire à un problème sur une commande.
+
+Toucher une vue déclenche un éclair, et rien n'apparaît : le film reste vierge. Aucun message ne s'affiche sous le film ; seuls les lecteurs d'écran l'annoncent. Sans JavaScript, le dessin reste seul. Le retour à l'accueil est la seule action principale. Le dessin prend une liberté : la bande a la couleur d'un film développé, mais on peut encore y déclencher.
 
 ## Accessibilité
 
@@ -113,6 +131,8 @@ Photos de Wikimedia Commons sous licence libre, auteurs dans `data/photos.json` 
 - 110, plan-film et Super 8 ne sont pas chiffrés au développement.
 - Traitements poussé, croisé et inversible : prix à confirmer par le labo.
 - Calendrier et pêle-mêle : prix compris par tirage.
+- Appareils jetables : la règle « 100 g, environ 4 films par enveloppe » reste à vérifier pour eux.
+- Traitement manuel : le parcours annonce quatre jours ouvrés ou 48 h en express, l'aide environ une semaine. Laissé tel quel, à trancher avec le labo.
 - Les stocks ne sont pas repris.
 
 ## Test utilisateur proposé

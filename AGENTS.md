@@ -50,6 +50,7 @@ Styles par zone : `_tokens` (variables), `_base`, `_brand` (charte), `_chrome` (
 
 - Tout formulaire en POST contient `<input type="hidden" name="token" value="{$token}">`.
 - Les entrées passent par `Lab::clean`, `Prints::clean` ou `Workshops::clean`, qui n'acceptent que des valeurs connues.
+- La session refuse les identifiants inconnus et en change à l'identification (`session_regenerate_id`). Garder ce renouvellement pour toute nouvelle connexion.
 - Smarty échappe tout par défaut. `nofilter` est réservé au JSON encodé avec `JSON_HEX_TAG`.
 - La politique CSP interdit les scripts intégrés aux pages et tout domaine externe. Le JavaScript va dans `theme.js`.
 
@@ -97,5 +98,15 @@ Il n'y a pas de tests automatisés. Après chaque modification :
 3. Refaire le parcours touché jusqu'à la confirmation. Le total doit être le même dans le parcours, le panier et la commande.
 4. Contrôler à 375 px et en grand écran, au clavier, et sans JavaScript si le balisage a changé.
 5. Vérifier l'absence d'erreur dans la console. `axe-core` est installé pour un contrôle d'accessibilité, sans script dédié.
+
+## Agents de relecture
+
+L'agent `product-designer` (`.claude/agents/product-designer.md`) contrôle la cohérence de l'interface, son utilisabilité et l'attrait de l'expérience. Le solliciter avant de concevoir un écran et après toute modification visible. Il recommande sans modifier les fichiers. Un problème critique ou majeur se corrige avant de commiter.
+
+L'agent `security-reviewer` (`.claude/agents/security-reviewer.md`) cherche les failles exploitables. Le solliciter après toute modification d'une route, d'un formulaire, du panier, de la session, d'un en-tête HTTP ou d'une dépendance, et avant une mise en ligne. Une faille critique ou élevée se corrige avant de commiter.
+
+Un outil qui ne gère pas les agents de Claude Code peut suivre ces fichiers comme des grilles de relecture.
+
+## Documentation
 
 Mettre à jour la documentation dans le même commit : règle de parcours dans `docs/parcours.md`, choix d'interface ou hypothèse dans `docs/conception.md`, décision de fond ou état du projet dans `docs/contexte.md`.

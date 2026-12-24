@@ -25,3 +25,13 @@ label { font-weight: 600; }
 .head { margin-bottom: var(--s8); max-width: 44rem; p { margin-top: var(--s3); color: var(--ink-2); } &--row { max-width: none; display: flex; flex-wrap: wrap; gap: var(--s4); justify-content: space-between; align-items: baseline; } &--btn { align-items: center; } }
 .cat-head { padding: var(--s12) 0 var(--s8); max-width: 48rem; p { margin-top: var(--s4); font-size: var(--t-lg); color: var(--ink-2); } }
 .empty { padding: var(--s16) 0; max-width: 36rem; p { margin: var(--s4) 0 var(--s6); } } .row { display: flex; flex-wrap: wrap; gap: var(--s3); }
+// Page introuvable : une bande développée sans image sort de sa cartouche
+.blank { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: var(--s8) clamp(2rem, 5vw, 4rem); align-items: center; padding-block: var(--s16); &__lead { margin: var(--s4) 0 var(--s2); font-size: var(--t-lg); font-weight: 600; } .row { margin-top: var(--s6); }
+  &__film { position: relative; svg { width: 100%; height: auto; } pattern rect { fill: var(--lum); } text { font: 700 22px Archivo, sans-serif; fill: var(--ink); } } &__base { fill: #b9622a; } &__view { fill: #cf7a3f; } &__aim { fill: none; stroke: var(--ink); stroke-width: 3; } &__mark, &__cap { fill: var(--ink); } &__body { fill: var(--brand); } &__can text { font: 800 25px Poppins, sans-serif; text-anchor: middle; }
+  &__strip { animation: deroule var(--mv-l) var(--ease); }
+  // Les boutons reprennent la place des vues du dessin (780 × 260). Sans JavaScript, le dessin reste seul.
+  &__shot { position: absolute; left: calc((170% + var(--i) * 198%) / 7.8); top: calc(80% / 2.6); width: calc(186% / 7.8); height: calc(122% / 2.6); padding: 0; border: 0; border-radius: var(--r); background: none; cursor: pointer; transition: box-shadow var(--mv); &:hover { box-shadow: 0 0 0 3px var(--ink); } &:focus-visible { outline-offset: 0; } html:not(.js) & { display: none; } }
+}
+@keyframes deroule { from { transform: translateX(-634px); } }
+@media (max-width: 56rem) { .blank { grid-template-columns: minmax(0, 1fr); padding-block: var(--s8); } }
+@media (prefers-reduced-motion: reduce) { .blank__strip { animation: none; } }

@@ -82,7 +82,7 @@
       const c = await r.json(), n = $('.cart-link__n');
       n.firstChild.textContent = c.count; $('.vh', n).textContent = c.count > 1 ? ' articles' : ' article';
       added.hidden = false; $('[data-added-name]').textContent = `${c.name} est dans le panier`;
-      $('[data-added-text]').textContent = `Quantité : ${c.qty}. Total du panier : ${eur(c.total)}`;
+      $('[data-added-text]').textContent = `Quantité : ${c.qty}. Total ${c.quote ? 'provisoire ' : ''}du panier : ${eur(c.total)}`;
     } catch { f.submit(); } finally { delete f.dataset.busy; }
   }));
   $('[data-added-close]')?.addEventListener('click', () => { closeAdded(); from?.focus({ preventScroll: true }); });
@@ -90,6 +90,29 @@
 
   // Quantité : moins et plus
   $$('.qty [data-step]').forEach(b => { const i = $('input', b.parentNode); b.hidden = false; b.addEventListener('click', () => { i.value = Math.max(1, Math.min(+i.max, (+i.value || 1) + +b.dataset.step)); i.dispatchEvent(new Event('input', { bubbles: true })); }); });
+
+  // Panier : chaque quantité est enregistrée dès qu'elle change. Le reste de la page ne bouge pas, pour garder le focus et le clic en cours.
+  const basket = $('#cart');
+  if (basket) {
+    let wait, turn = 0;
+    // À 1, le moins devient une corbeille, au même endroit. Un court délai évite qu'un double-clic sur le moins retire l'article.
+    const bins = $$('.qty', basket).map(box => { const i = $('input', box), less = $('[data-step="-1"]', box), bin = $('.qty__bin', box); let since = 0;
+      bin.addEventListener('click', e => { if (Date.now() - since < 500) e.preventDefault(); });
+      return () => { const one = i.value !== '' && +i.value <= 1, had = document.activeElement; if (one && bin.hidden) since = Date.now(); bin.hidden = !one; less.hidden = one; if (one && had === less) bin.focus(); }; });
+    const sync = () => bins.forEach(f => f()); basket.addEventListener('input', sync); addEventListener('pageshow', sync); sync();
+    basket.addEventListener('input', () => { clearTimeout(wait); wait = setTimeout(async () => {
+      if (!basket.checkValidity()) return; const me = ++turn;
+      try {
+        const r = await fetch(basket.getAttribute('action'), { method: 'POST', body: new FormData(basket) }); if (!r.ok) throw 0;
+        const d = new DOMParser().parseFromString(await r.text(), 'text/html'); if (me !== turn) return;
+        if (!$('#cart', d)) throw 0;
+        const swap = (s, a = document, b = d) => { const x = $(s, a), y = $(s, b); if (x && y) x.replaceChildren(...y.childNodes); };
+        $$('.line', basket).forEach(l => { const n = $(`.line[data-key="${l.dataset.key}"]`, d); if (n) { swap('.line__info ul', l, n); swap('.line__total', l, n); } });
+        ['[data-tips]', '.recap dl', '.recap__total', '.cart-link__n'].forEach(s => swap(s)); $('#cart-live').textContent = $$('.recap__total > *').map(x => x.textContent).join(' : ');
+      } catch { if (me === turn) basket.submit(); }
+    }, 350); });
+    basket.addEventListener('submit', () => { clearTimeout(wait); turn++; });
+  }
 
   // Fiche produit : galerie, bouton d'achat toujours à portée sur mobile
   const pq = $('#pq');
@@ -185,8 +208,8 @@
       $('#get').textContent = g.length ? list(g) + '.' : 'rien pour l’instant. Gardez vos négatifs, ou ajoutez un scan ou des tirages.'; return g.length;
     };
     const qty = $('#qty'), addLabel = $('#add').textContent;
-    funnel({ refresh: () => { refresh(); show(); }, end: () => addLabel, done: () => lab.requestSubmit(),
-      check: tell => { if (!qty.checkValidity()) { if (tell) qty.reportValidity(); return 0; } if (show()) return -1; if (tell) { $('#live').textContent = 'Vous ne recevriez rien. Gardez vos négatifs, ou ajoutez un scan ou des tirages.'; $('[name=scan]:checked', lab).focus(); } return 2; },
+    funnel({ refresh: () => { refresh(); if (show()) $('#nothing').textContent = ''; }, end: () => addLabel, done: () => lab.requestSubmit(),
+      check: tell => { if (!qty.checkValidity()) { if (tell) qty.reportValidity(); return 0; } if (show()) return -1; if (tell) { $('#nothing').textContent = 'Vous ne recevriez rien. Gardez vos négatifs, ou ajoutez un scan ou des tirages.'; $('[name=cut]:checked', lab).focus(); } return 2; },
       answers: [() => (v('format') === 'autre' ? $('#other').selectedOptions[0].textContent : picked('format')) + (+qty.value > 1 ? ' × ' + qty.value : ''), () => picked('process') + (v('treat') === 'standard' ? '' : ', ' + low($('#treat').selectedOptions[0].textContent.replace(/ \(.*/, ''))), () => (v('scan') === 'aucun' ? 'Pas de scan' : 'Scan ' + (v('scan') === 'hd' ? 'HD' : low(picked('scan')))) + ', négatifs ' + low(picked('cut')), () => picked('prints') + (v('prints') === 'aucun' ? '' : ', ' + low(picked('finish')) + (v('margin') === 'avec' ? ', avec marge' : '')), () => (v('drop') === 'boutique' ? 'Boutique ' + $('#shop').selectedOptions[0].textContent.split(',')[0] : picked('drop')) + ', ' + low(picked('speed'))] });
   }
 
@@ -234,15 +257,15 @@
 
   const pr = $('#prints');
   if (pr) {
-    const v = n => pr.elements[n].value, files = [], stage = $('#stage'), demo = $$('.sheet img').map(i => i.src), copies = $('#pqty'), paper = { fineart: 'Imprimé sur papier Hahnemühle.', poster: 'Imprimé sur papier Kodak Lustre.' };
+    const v = n => pr.elements[n].value, files = [], stage = $('#stage'), demo = $$('.sheet img').map(i => i.src), copies = $('#pqty'), kept = +pr.dataset.kept, keep = () => kept > 0 && !files.length, paper = { fineart: 'Imprimé sur papier Hahnemühle.', poster: 'Imprimé sur papier Kodak Lustre.' };
     const quality = f => { const s = $('[name=format]:checked', pr), d = Math.min(Math.max(f.w, f.h) / Math.max(s.dataset.w, s.dataset.h), Math.min(f.w, f.h) / Math.min(s.dataset.w, s.dataset.h)) * 2.54 * (v('type') === 'pelemele' ? 2 : 1); return d < 120 ? ['Risque d’être floue à ce format', true] : d < 200 ? ['Correcte à ce format', false] : ['Nette à ce format', false]; };
     const refresh = () => {
       const type = v('type'); $$('[data-type]', pr).forEach(b => { b.hidden = b.dataset.type !== type; });
       if (!v('format').startsWith(type + ':')) $(`[data-type=${type}] input`, pr).checked = true;
-      const collage = type === 'pelemele', fixed = paper[type]; $('#copies').hidden = !collage; $('#paper').hidden = !fixed; $('#paper').textContent = fixed || ''; $('.extra--segs fieldset', pr).hidden = !!fixed;
-      if (!collage) copies.value = Math.max(1, files.reduce((a, f) => a + f.n, 0));
+      const collage = type === 'pelemele', fixed = paper[type]; $('#copies').hidden = !collage && !keep(); pr.elements.photos.value = files.length || kept; if ($('#kept')) $('#kept').hidden = !keep(); $('#paper').hidden = !fixed; $('#paper').textContent = fixed || ''; $('.extra--segs fieldset', pr).hidden = !!fixed;
+      if (!collage && !keep()) copies.value = Math.max(1, files.reduce((a, f) => a + f.n, 0));
       const q = Math.max(1, Math.min(500, parseInt(copies.value, 10) || 1)), s = $('[name=format]:checked', pr), d = type !== 'classique' ? 0 : q > 100 ? .3 : q > 60 ? .2 : q > 30 ? .1 : 0, sum = s.dataset.price * (1 - d) * q;
-      const l = [[picked('type') + ' ' + picked('format'), eur(+s.dataset.price)], ['Quantité', files.length || collage ? String(q) : '1']]; if (d) l.push(['Remise quantité', '− ' + d * 100 + ' %']); rows(l); total(eur(Math.round(sum * 100) / 100)); $('#deal').hidden = type !== 'classique';
+      const l = [[picked('type') + ' ' + picked('format'), eur(+s.dataset.price)], ['Quantité', files.length || collage || keep() ? String(q) : '1']]; if (d) l.push(['Remise quantité', '− ' + d * 100 + ' %']); rows(l); total(eur(Math.round(sum * 100) / 100)); $('#deal').hidden = type !== 'classique';
       const own = files.length ? files : null, imgs = $$('.sheet img'), land = (own ? own[0].w / own[0].h : 1.5) >= 1, a = Math.min(s.dataset.w, s.dataset.h), b = Math.max(s.dataset.w, s.dataset.h), flat = type !== 'calendrier' && land, ratio = flat ? b / a : a / b;
       // La taille à l'écran suit le format, en écart resserré : un 60×90 paraît plus grand qu'un 10×15, sans sortir de la table
       const tall = Math.min(50, 22 + 7.4 * Math.log2(b / 7)), k = Math.min(tall * ratio, 88);
@@ -262,8 +285,8 @@
     $('[data-pick]').addEventListener('click', () => $('#files').click());
     const addLabel = $('#add').textContent;
     const paint = funnel({ refresh, end: () => addLabel, done: () => pr.requestSubmit(),
-      check: tell => { const min = v('type') === 'pelemele' ? 2 : 1; if (files.length >= min && copies.checkValidity()) return -1; if (tell) { if (files.length >= min) copies.reportValidity(); else { $('#file-err').textContent = min === 2 ? 'Ajoutez au moins deux photos pour composer un pêle-mêle.' : 'Ajoutez au moins une photo pour continuer.'; $('#files').focus(); } } return 3; },
-      answers: [() => picked('type'), () => picked('format') + ' cm', () => (paper[v('type')] ? 'Papier ' + (v('type') === 'poster' ? 'Lustre' : 'Hahnemühle') : picked('finish')) + (v('margin') === 'avec' ? ', avec marge' : ', sans marge'), () => files.length ? files.length + (files.length > 1 ? ' photos' : ' photo') : 'À ajouter'] });
+      check: tell => { const min = v('type') === 'pelemele' ? 2 : 1; const n = files.length || kept; if (n >= min && copies.checkValidity()) return -1; if (tell) { if (n >= min) copies.reportValidity(); else { $('#file-err').textContent = min === 2 ? 'Ajoutez au moins deux photos pour composer un pêle-mêle.' : 'Ajoutez au moins une photo pour continuer.'; $('#files').focus(); } } return 3; },
+      answers: [() => picked('type'), () => picked('format') + ' cm', () => (paper[v('type')] ? 'Papier ' + (v('type') === 'poster' ? 'Lustre' : 'Hahnemühle') : picked('finish')) + (v('margin') === 'avec' ? ', avec marge' : ', sans marge'), () => { const n = files.length || kept; return n ? n + (n > 1 ? ' photos' : ' photo') : 'À ajouter'; }] });
   }
 
   // Chat : réponses automatiques tirées de data/aide.json, puis relais vers une personne
@@ -334,10 +357,16 @@
   if (co) {
     $('#errors')?.focus();
     const total = $('#co-total');
-    const sync = () => { const r = $('[name=retour]:checked', co)?.value; if (!r) return; $$('[data-for]', co).forEach(b => { b.hidden = b.dataset.for !== r; }); const ship = $('#ship'), c = r === 'domicile' ? +ship.dataset.ship : 0; ship.textContent = c ? eur(c) : 'Gratuit'; total.textContent = eur(+total.dataset.sub + c); };
+    const sync = () => { const r = $('[name=retour]:checked', co)?.value; if (!r) return; $$('[data-for]', co).forEach(b => { b.hidden = b.dataset.for !== r; }); const ship = $('#ship'), c = r === 'domicile' ? +ship.dataset.ship : 0; ship.textContent = c ? eur(c) : 'Gratuit'; const sum = +total.dataset.sub + c; total.textContent = 'quote' in total.dataset && !sum ? 'Sur devis' : eur(sum); };
     $$('[name=retour]', co).forEach(i => i.addEventListener('change', sync)); sync();
   }
   $('.js-print')?.addEventListener('click', () => print());
+
+  // Page introuvable : l'éclair part, la vue reste vierge
+  $$('.blank__shot').forEach((b, i) => { let flash; b.addEventListener('click', () => {
+    flash?.cancel(); flash = b.animate([{ backgroundColor: '#fff' }, { backgroundColor: '#fff', offset: .25 }, { backgroundColor: '#fff0' }], { duration: 450, easing: 'ease-out' });
+    const s = $('.blank [role=status]'); s.textContent = ''; setTimeout(() => { s.textContent = `Rien n’apparaît : la vue ${i + 1} reste vierge.`; }, 100);
+  }); });
 
   // Tarifs : une catégorie à la fois. Les blocs partagent la même place, donc rien ne bouge au changement
   const tabs = $$('.tabs a');

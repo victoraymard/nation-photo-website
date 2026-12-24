@@ -15,6 +15,8 @@ final class Lab
     public const PRINTS=['aucun'=>['Pas de tirage','À commander plus tard',0],'lecture'=>['Tirages de lecture','En petit, pour choisir',1],'10x15'=>['10×15','Le format des albums',2],'13x19'=>['13×19','À encadrer ou à offrir',3]];
     public const SPEED=['standard'=>['Standard','4 jours ouvrés au labo'],'express'=>['Express','48 h au labo']];
     public const CUT=['bandes'=>['En bandes'],'rouleau'=>['Non coupés'],'aucun'=>['À détruire']];
+    /** Préparer le film avant de le confier : un jetable ne s'ouvre jamais. */
+    public const PREP=['135'=>['Pellicule 35 mm','Rembobinez entièrement avant d’ouvrir le dos de l’appareil.'],'120'=>['Pellicule 120','Collez bien la languette autour du rouleau.'],'jetable'=>['Appareil jetable','Laissez-le entier. Ne l’ouvrez pas, ne rembobinez rien.'],'autre'=>['Autre format','Laissez le film dans sa cassette ou sa boîte, à l’abri de la lumière.']];
     public const PACKS=[10=>70,20=>130,40=>240,80=>440];
     public const DEFAULT=['drop'=>'poste','shop'=>'nation','format'=>'135','process'=>'c41','scan'=>'standard','prints'=>'aucun','speed'=>'standard','cut'=>'bandes','other'=>'110','treat'=>'standard','scanner'=>'conseil','finish'=>'brillant','margin'=>'sans','qty'=>1,'note'=>''];
     public static function clean(array $in): array {
@@ -23,6 +25,10 @@ final class Lab
         $o['qty']=max(1,min(20,(int)($in['qty']??1))); $o['note']=mb_substr(trim(is_string($in['note']??'')?($in['note']??''):''),0,300); return $o; }
     /** L'express 1 h n'existe qu'en boutique, pour le C-41. */
     public static function fast(array $o): bool { return $o['drop']==='boutique'&&$o['process']==='c41'&&$o['treat']==='standard'&&$o['format']!=='autre'; }
+    /** Ni négatifs, ni scan, ni tirage : la personne ne recevrait rien. */
+    public static function nothing(array $o): bool { return $o['cut']==='aucun'&&$o['scan']==='aucun'&&$o['prints']==='aucun'; }
+    /** Quelque chose à remettre ou à poster : un scan seul arrive en ligne. */
+    public static function physical(array $o): bool { return $o['cut']!=='aucun'||$o['prints']!=='aucun'; }
     private static function heavy(array $o): bool { return $o['process']==='e6'||$o['treat']==='manuel'; }
     /** Prix public inconnu : le labo confirme avant de développer. */
     public static function quote(array $o): bool { return $o['format']==='autre'||in_array($o['treat'],['pousse','croise','inversible']); }

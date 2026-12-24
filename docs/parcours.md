@@ -52,6 +52,7 @@ flowchart LR
 - Un appareil jetable n'accepte que la couleur C-41 ou le noir et blanc.
 - L'express prend 1 h en boutique pour un film couleur C-41 en traitement standard, hors « Autre format ». Sinon, 48 h au labo.
 - « Autre format » n'a pas de prix public : la pochette part au panier à confirmer. Les traitements poussé, croisé et inversible demandent aussi une confirmation.
+- Une pochette sans négatifs, ni scan, ni tirage est refusée, dans le navigateur et par le serveur, avec un message sous le choix des négatifs.
 - `?format=120&process=bw` préremplit le parcours ; `?modifier={clé}` rouvre une pochette du panier.
 
 ## Tirer mes photos
@@ -67,7 +68,8 @@ flowchart LR
 - Il faut une photo au minimum, deux pour un pêle-mêle, en JPEG, PNG ou WebP.
 - Sur les tirages classiques, la remise est de 10 % au-delà de 30 exemplaires, 20 % au-delà de 60 et 30 % au-delà de 100.
 - Une netteté insuffisante au format choisi est signalée, sans bloquer.
-- Les photos ne quittent pas le navigateur : seules les options rejoignent le panier. Ce parcours demande JavaScript.
+- Les photos ne quittent pas le navigateur : seuls les options et le nombre de photos rejoignent le panier, qui le signale. Ce parcours demande JavaScript.
+- `?modifier={clé}` rouvre des tirages du panier. Le nombre de photos est gardé, sans aperçu.
 
 ## Acheter une pellicule
 
@@ -95,7 +97,7 @@ flowchart LR
 
 - Gabarit `funnel/ateliers.tpl`, règles `src/Workshops.php`, envoi vers `/panier/atelier`.
 - Aucune date n'est cochée d'avance. L'absence de choix est signalée à la validation.
-- Quatre places au maximum par réservation. Une date passée est refusée par le serveur.
+- Quatre places au maximum, et une seule réservation par date : la dernière remplace la précédente. L'ajout au panier d'un produit ne permet pas de contourner cette règle. Une date passée est refusée par le serveur.
 - La carte cadeau remplace la date : elle rejoint le panier comme un produit.
 - L'atelier de développement demande aussi si le film repart avec la personne ou reste au labo.
 - `?date={identifiant}` et `?type=dev`, `tirage` ou `contact` préremplissent le parcours.
@@ -113,8 +115,11 @@ flowchart LR
     R -- "non" --> K
 ```
 
+- Le panier est un seul formulaire. Une quantité est enregistrée dès qu'elle change ; sans JavaScript, « Passer commande » enregistre toutes les quantités.
+- À une quantité de 1, le « − » devient une corbeille qui retire l'article. Sans JavaScript, la corbeille reste toujours visible.
+- Si un prix reste à confirmer, le total devient « provisoire » du panier à la confirmation, ou « Sur devis » si rien n'est chiffré.
 - Le retour à domicile coûte 4,90 €, un montant fictif. Le retrait en boutique est gratuit.
 - Si tous les films sont déposés en boutique, le retrait y est proposé d'office.
-- Une carte cadeau ou un atelier seul ne demande pas d'adresse.
-- La confirmation adapte ses consignes : étiquette d'envoi, dépôt en boutique ou matériel d'atelier.
+- Une carte cadeau, un atelier ou un scan sans négatifs rendus ni tirage ne demande ni adresse ni frais de retour.
+- La confirmation récapitule la commande et adapte ses consignes : étiquette d'envoi, dépôt en boutique, matériel d'atelier, et préparation propre à chaque format (`Lab::PREP`). Un appareil jetable se confie entier.
 - Tout est simulé : le mot de passe n'est ni vérifié ni conservé, et aucun paiement n'a lieu.
