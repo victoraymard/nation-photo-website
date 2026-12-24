@@ -1,0 +1,137 @@
+{
+ "lire-une-boite-de-pellicule": {
+  "title": "Lire une boîte de pellicule en trente secondes",
+  "kind": "canister",
+  "tone": "sun",
+  "time": "3 min",
+  "topic": "Débuter",
+  "intro": "Trois informations suffisent pour ne pas se tromper, à l’achat comme à l’envoi au labo.",
+  "body": [
+   [
+    "Le format",
+    "135 désigne la cartouche des appareils 35 mm. 120 désigne le rouleau des moyens formats. Si votre appareil est petit, plat et ancien, regardez du côté du 110. Le format dépend de l’appareil : il ne se choisit pas."
+   ],
+   [
+    "La sensibilité",
+    "Le nombre suivi d’ISO indique la quantité de lumière nécessaire. 100 aime le plein soleil, 400 s’adapte à presque tout, 800 et plus servent en intérieur. Réglez la même valeur sur l’appareil."
+   ],
+   [
+    "Le procédé",
+    "C-41, E-6, ECN-2 ou noir et blanc : c’est la chimie dont le film a besoin. Gardez un morceau de la boîte avec la pellicule terminée, vous aurez la réponse au moment de l’envoyer."
+   ]
+  ],
+  "link": [
+   "/parcours-pellicules",
+   "Trouver ma pellicule"
+  ],
+  "photo": "ultra"
+ },
+ "preparer-son-envoi": {
+  "title": "Préparer son envoi sans stresser pour ses films",
+  "kind": "roll",
+  "tone": "violet",
+  "time": "2 min",
+  "topic": "Au labo",
+  "intro": "Vos négatifs n’existent qu’en un exemplaire. Quelques gestes simples les protègent.",
+  "body": [
+   [
+    "Rembobiner d’abord",
+    "Avec un appareil 35 mm manuel, rembobinez entièrement avant d’ouvrir le dos. Pour un 120, léchez la bande adhésive et serrez bien le rouleau. Un jetable part tel quel."
+   ],
+   [
+    "Emballer",
+    "Une enveloppe à bulles suffit. L’étiquette prépayée couvre environ quatre films : au-delà, faites deux enveloppes. Évitez les boîtes rigides, qui passent mal dans les boîtes aux lettres."
+   ],
+   [
+    "Identifier",
+    "Notez votre nom et votre numéro de commande sur l’enveloppe et sur un papier à l’intérieur. Si l’étiquette se décolle, le labo saura à qui sont les images."
+   ]
+  ],
+  "link": [
+   "/parcours-argentique",
+   "Envoyer mes pellicules"
+  ],
+  "photo": "used"
+ },
+ "reussir-un-jetable": {
+  "title": "Réussir ses photos avec un appareil jetable",
+  "kind": "disposable",
+  "tone": "red",
+  "time": "3 min",
+  "topic": "Prise de vue",
+  "intro": "Il n’a presque aucun réglage. C’est justement ce qui rend la lumière si importante.",
+  "body": [
+   [
+    "Flash en intérieur, toujours",
+    "Un jetable ne sait pas ralentir pour capter plus de lumière. Dès que vous entrez quelque part, chargez le flash et attendez le voyant."
+   ],
+   [
+    "Un bras et demi de distance",
+    "Trop près, le sujet est flou. Trop loin, le flash n’arrive plus. Entre un et trois mètres, tout va bien."
+   ],
+   [
+    "Le soleil dans le dos",
+    "Placez la lumière derrière vous ou sur le côté. À contre-jour, les visages deviennent des silhouettes, ce qui peut aussi être l’idée."
+   ]
+  ],
+  "link": [
+   "/20-appareils?type=jetable",
+   "Voir les jetables"
+  ],
+  "photo": "gold1"
+ },
+ "scan-standard-ou-hd": {
+  "title": "Scan standard ou HD : lequel choisir ?",
+  "kind": "scan",
+  "tone": "sky",
+  "time": "2 min",
+  "topic": "Au labo",
+  "intro": "La bonne question n’est pas « combien de pixels », mais « où finiront ces images ».",
+  "body": [
+   [
+    "Pour l’écran",
+    "Le scan standard convient aux messages, aux réseaux et aux petits tirages. C’est aussi un bon choix pour découvrir un premier film sans trop dépenser."
+   ],
+   [
+    "Pour recadrer et imprimer",
+    "La HD garde de la marge quand vous coupez dans l’image ou visez un grand tirage. Elle coûte une unité de plus par film."
+   ],
+   [
+    "Pour une série",
+    "Le scan sur mesure permet de choisir la machine, donc une partie du rendu. À réserver aux images que vous connaissez déjà."
+   ]
+  ],
+  "link": [
+   "/content/tarifs",
+   "Comparer les tarifs"
+  ],
+  "photo": "pos"
+ },
+ "ranger-ses-negatifs": {
+  "title": "Ranger ses négatifs pour les retrouver dans vingt ans",
+  "kind": "album",
+  "tone": "green",
+  "time": "2 min",
+  "topic": "Conserver",
+  "intro": "Un fichier se perd, un négatif bien rangé se rescanne. Voici une méthode qui tient dans un classeur.",
+  "body": [
+   [
+    "À plat et au sec",
+    "Glissez les bandes dans des feuillets prévus pour les négatifs, puis dans un classeur. Évitez la cave, le grenier et le dessus du radiateur."
+   ],
+   [
+    "Une date, un lieu",
+    "Écrivez au moins le mois et l’endroit sur chaque feuillet, avant d’y insérer le film. Reportez la même mention dans le nom du dossier de scans."
+   ],
+   [
+    "Par les bords",
+    "Tenez toujours les bandes par la tranche. Une trace de doigt s’incruste et réapparaît sur chaque tirage."
+   ]
+  ],
+  "link": [
+   "/30-negatifs-developpes?type=retirages",
+   "Retirer une image"
+  ],
+  "photo": "neg"
+ }
+}

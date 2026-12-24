@@ -1,0 +1,2 @@
+<details class="pop{if $end|default:false} pop--end{/if}" name="pop"><summary{if $value} class="is-on"{/if}>{if $value}<span class="vh">{$label} : </span>{$value}{else}{$label}{/if}</summary>
+  <ul>{foreach $options as $o}<li><a href="{$o.url}"{if $o.on} aria-current="true"{/if}><span>{$o.name}{if $o.hint}<small>{$o.hint}</small>{/if}</span>{if $o.n}<span class="pop__n">{$o.n}<span class="vh"> article{if $o.n > 1}s{/if}</span></span>{/if}</a></li>{/foreach}</ul></details>

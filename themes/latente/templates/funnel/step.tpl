@@ -1,0 +1,1 @@
+<h2 class="q__h"><button type="button" class="q__b" aria-controls="q{$n}-b" aria-expanded="{if $n == 1}true{else}false{/if}"><span class="q__n">{$n}</span><span class="q__t">{$t}</span><span class="q__q">{$q}</span><span class="q__a" data-answer></span><span class="q__m">Modifier</span></button></h2>

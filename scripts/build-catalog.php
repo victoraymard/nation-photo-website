@@ -108,6 +108,12 @@ $rows = <<<'T'
 22572|ateliers|Tirer sa première photo|workshop|red||2027-01-26|2 h
 22575|ateliers|Développer son noir et blanc|workshop|ink||2027-02-02|2 h 30
 22577|ateliers|Tirer sa première photo|workshop|red||2027-02-09|2 h
+22576|ateliers|Développer son noir et blanc|workshop|ink||2027-02-23|2 h 30
+22578|ateliers|Tirer sa première photo|workshop|red||2027-03-02|2 h
+22581|ateliers|Développer son noir et blanc|workshop|ink||2027-03-09|2 h 30
+22579|ateliers|Tirer sa première photo|workshop|red||2027-03-16|2 h
+22582|ateliers|Développer son noir et blanc|workshop|ink||2027-03-23|2 h 30
+22580|ateliers|Tirer sa première photo|workshop|red||2027-03-30|2 h
 22036|cartes-cadeaux|Carte cadeau 20 €|gift|sky|||À offrir
 22037|cartes-cadeaux|Carte cadeau 50 €|gift|pink|||À offrir
 22038|cartes-cadeaux|Carte cadeau 75 €|gift|green|||À offrir
@@ -115,8 +121,6 @@ $rows = <<<'T'
 22040|cartes-cadeaux|Carte cadeau 150 €|gift|violet|||À offrir
 22041|cartes-cadeaux|Carte cadeau 200 €|gift|red|||À offrir
 T;
-$tarifs = 'https://www.nationphoto.com/en/content/15-our-prices';
-$prints = [['Tirage standard 10×15',.6,'sky'],['Tirage standard 13×19',1,'green'],['Tirage standard 20×30',4,'sun'],['Affiche 40×60, papier Lustre',15,'pink'],['Affiche 60×90, papier Lustre',30,'red'],['Fine Art 20×30, papier Hahnemühle',7.5,'stone'],['Fine Art 40×60, papier Hahnemühle',30,'violet']];
 $slug = fn($s)=>trim(preg_replace('/[^a-z0-9]+/','-',strtolower(iconv('UTF-8','ASCII//TRANSLIT//IGNORE',str_replace(['×','é','è','ê','ô','à','É'],['x','e','e','e','o','a','e'],$s)))),'-');
 $out=[];
 foreach (explode("\n",$rows) as $r) {
@@ -126,6 +130,5 @@ foreach (explode("\n",$rows) as $r) {
   $w=$cat==='ateliers';
   $out[$id]=['id'=>(int)$id,'cat'=>$cat,'name'=>$name,'kind'=>$kind,'tone'=>$tone,'iso'=>(int)$iso,'process'=>$w?'':$proc,'date'=>$w?$proc:'','detail'=>$detail,'price'=>$src['price'],'source'=>$src['url'],'slug'=>$slug($name),'digital'=>in_array($cat,['ateliers','cartes-cadeaux'])];
 }
-foreach ($prints as $i=>[$n,$p,$t]) { $id=90001+$i; $out[$id]=['id'=>$id,'cat'=>'tirages','name'=>$n,'kind'=>'print','tone'=>$t,'iso'=>0,'process'=>'','date'=>'','detail'=>'Depuis vos fichiers','price'=>$p,'source'=>$tarifs,'slug'=>$slug($n),'digital'=>false]; }
 file_put_contents(__DIR__.'/../data/products.json',json_encode($out,JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES));
 $n=array_count_values(array_column($out,'cat')); echo count($out)," références\n"; foreach($n as $k=>$v) echo "  $k : $v\n";

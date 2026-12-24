@@ -1,0 +1,1 @@
+<a class="cart-link" href="/panier"{if $path == '/panier'} aria-current="page"{/if}><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16l-1.5 11h-13zM8 9l3-6M16 9l-3-6"/></svg><span class="vh">Panier, </span><span class="cart-link__n">{$cart.count}<span class="vh"> article{if $cart.count > 1}s{/if}</span></span></a>

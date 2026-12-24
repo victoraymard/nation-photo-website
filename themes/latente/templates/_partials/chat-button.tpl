@@ -1,0 +1,1 @@
+<button class="bubble js-chat" type="button" aria-expanded="false" aria-controls="chat" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12h-9l-5 4v-4H4z"/></svg><span class="vh">Chat, poser une question</span></button>

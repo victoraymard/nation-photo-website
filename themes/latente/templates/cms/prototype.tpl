@@ -1,5 +1,5 @@
 {extends file='layouts/layout-full-width.tpl'}
 {block name='content'}<div class="wrap prose"><header class="cat-head"><h1>À propos du prototype</h1><p>Une proposition de refonte pour un labo argentique, construite à partir d’une offre réelle.</p></header>
-<h2>Ce qui est réel</h2><p>Les noms de produits, les prix, les ateliers et les adresses viennent du site public de Nation Photo, relevés le {$checked}. Chaque fiche renvoie vers sa source. Les stocks ne sont pas suivis.</p>
-<h2>Ce qui est inventé</h2><p>Le nom Latente, l’identité, les textes et tous les dessins sont originaux. Les frais de retour à domicile sont un montant de démonstration. Ce site n’est pas affilié à Nation Photo.</p>
-<h2>Vos données</h2><p>Le formulaire de commande ne transmet rien. Le nom saisi reste dans la session locale, l’e-mail et l’adresse ne sont pas conservés.</p></div>{/block}
+<h2>Ce qui est réel</h2><p>Les noms de produits, les prix, les ateliers et les adresses viennent du site public de Nation Photo, relevés le {$checked}. Les stocks ne sont pas suivis.</p>
+<h2>Ce qui est provisoire</h2><p>Le logo et les couleurs sont ceux de Nation Photo, repris pour cette maquette locale. Les textes et les pictogrammes sont originaux. Les photos sont libres de droits (<a href="/content/credits">crédits</a>), en attendant les vôtres, sauf celles des cinq boutiques, reprises de votre site. Les frais de retour à domicile sont un montant de démonstration. Ce site n’est pas le site officiel.</p>
+<h2>Vos données</h2><p>Les formulaires de commande, de compte et de newsletter ne transmettent rien. Les mots de passe ne sont pas conservés. Le nom saisi reste dans la session locale, l’e-mail y reste jusqu’à la fin de la commande, et l’adresse n’est pas conservée.</p></div>{/block}

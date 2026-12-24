@@ -1,0 +1,1 @@
+{$x = $posts[$slug]}<a class="talk__post" href="/blog/{$slug}">{include file='_partials/photo.tpl' ph=$photos[$x.photo] alt=''}<span><strong>{$x.title}</strong>À lire sur le blog, {$x.time}</span></a>

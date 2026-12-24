@@ -1,0 +1,1 @@
+<div class="cfg__nav" hidden>{if $total|default:true}<a class="cfg__sum-l" href="#total"><span>Total</span> <strong data-total></strong></a>{/if}<button type="button" class="btn" data-next>Continuer</button></div>

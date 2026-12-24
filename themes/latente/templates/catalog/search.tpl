@@ -1,3 +1,0 @@
-{extends file='layouts/layout-full-width.tpl'}
-{block name='content'}<div class="wrap"><header class="cat-head"><h1>{if $q}Résultats pour « {$q} »{else}Que cherchez-vous ?{/if}</h1><p>{if $q}{$products|count} référence{if $products|count > 1}s{/if}{else}Tapez un nom, un format ou une sensibilité dans le champ de recherche.{/if}</p></header>
-{if $products}<div class="grid">{foreach $products as $p}{include file='_partials/product-miniature.tpl'}{/foreach}</div>{elseif $q}<div class="empty"><h2>Rien à ce nom</h2><p>Essayez une marque, un format comme « 120 » ou un chiffre comme « 400 ».</p><a class="btn" href="/10-pellicules">Voir les pellicules</a></div>{/if}</div>{/block}

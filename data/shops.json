@@ -1,7 +1,7 @@
 {
- "nation":{"name":"Nation","address":"26 place de la Nation","city":"75012 Paris","source":"https://www.nationphoto.com/en/content/6-paris-nation-shop"},
- "monge":{"name":"Monge","address":"56 rue Monge","city":"75005 Paris","source":"https://www.nationphoto.com/en/content/29-paris-monge-shop"},
- "lamartine":{"name":"Lamartine","address":"46 rue Lamartine","city":"75009 Paris","source":"https://www.nationphoto.com/en/content/30-paris-lamartine-shop"},
- "halles":{"name":"Les Halles","address":"12 rue des Halles","city":"75001 Paris","source":"https://www.nationphoto.com/en/content/7-paris-les-halles-shop"},
- "lyon":{"name":"Lyon","address":"29 rue Jarente","city":"69002 Lyon","source":"https://www.nationphoto.com/en/content/32-lyon-shop"}
+ "nation":{"name":"Nation","address":"26 place de la Nation","city":"75012 Paris","close":"19:30","phone":"01 81 69 59 59","metro":"Nation, lignes 1, 2, 6, 9 et RER A","source":"https://www.nationphoto.com/fr/content/6-magasin-paris-nation"},
+ "halles":{"name":"Les Halles","address":"12 rue des Halles","city":"75001 Paris","close":"19:30","phone":"01 81 69 59 59","metro":"Châtelet, Les Halles, lignes 1, 4, 7, 11, 14 et RER A, B, D","pro":"Comptoir pro : du lundi au jeudi 10 h à 13 h et 14 h à 18 h, vendredi jusqu’à 17 h","source":"https://www.nationphoto.com/fr/content/7-magasin-paris-chatelet-les-halles"},
+ "monge":{"name":"Monge","address":"56 rue Monge","city":"75005 Paris","close":"19:30","phone":"01 81 69 59 59","metro":"Place Monge, ligne 7","source":"https://www.nationphoto.com/fr/content/29-magasin-paris-monge"},
+ "lamartine":{"name":"Lamartine","address":"46 rue Lamartine","city":"75009 Paris","close":"19:30","phone":"01 81 69 59 59","metro":"Notre-Dame-de-Lorette, ligne 12, et Le Peletier, ligne 7","source":"https://www.nationphoto.com/fr/content/30-magasin-paris-lamartine"},
+ "lyon":{"name":"Lyon","address":"29 rue Jarente","city":"69002 Lyon","close":"19:00","phone":"04 22 91 28 51","metro":"Ampère, ligne A","source":"https://www.nationphoto.com/fr/content/32-magasin-lyon"}
 }

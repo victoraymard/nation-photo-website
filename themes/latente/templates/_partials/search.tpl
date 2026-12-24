@@ -1,0 +1,2 @@
+{* Sans JavaScript, le formulaire recharge le Shop avec la recherche dépliée dans le menu. *}
+<form class="search" id="search" action="/shop" role="search"><label class="vh" for="s">Rechercher une référence</label><input id="s" name="s" type="search" placeholder="HP5, 120, pile…" value="{$q}" maxlength="80" autocomplete="off" enterkeyhint="search"><button type="submit" aria-label="Lancer la recherche"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button></form>

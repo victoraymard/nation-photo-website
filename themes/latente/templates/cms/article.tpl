@@ -1,0 +1,4 @@
+{extends file='layouts/layout-full-width.tpl'}
+{block name='content'}<div class="wrap"><nav class="crumbs" aria-label="Fil d’Ariane"><ol><li><a href="/blog">Blog</a></li><li>{$a.topic}</li></ol></nav>
+<article class="article tone-{$a.tone}"><header><div><h1>{$a.title}</h1><p>{$a.intro}</p><p class="post__meta">{$a.time} de lecture</p></div><div class="article__art">{include file='_partials/photo.tpl' ph=$photos[$a.photo] eager=1}<p class="credit">{include file='_partials/credit.tpl' ph=$photos[$a.photo]}</p></div></header>{foreach $a.body as $s}<h2>{$s[0]}</h2><p>{$s[1]}</p>{/foreach}<p><a class="btn" href="{$a.link[0]}">{$a.link[1]}</a></p></article>
+<section aria-labelledby="more"><div class="head"><h2 id="more">À lire ensuite</h2></div><div class="posts">{foreach $more as $slug => $x}{include file='_partials/post.tpl' h='h3'}{/foreach}</div></section></div>{/block}

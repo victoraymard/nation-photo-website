@@ -1,0 +1,1 @@
+<img{if $tall|default:false && $ph.h > $ph.w} class="is-tall"{/if} src="{$ph.src}" width="{$ph.w}" height="{$ph.h}" alt="{if isset($alt)}{$alt}{else}{$ph.alt}{/if}"{if empty($eager)} loading="lazy"{/if}>

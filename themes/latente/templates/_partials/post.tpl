@@ -1,0 +1,1 @@
+<article class="post tone-{$x.tone}"><div class="post__art">{include file='_partials/photo.tpl' ph=$photos[$x.photo] alt=''}</div><div><p class="post__meta">{$x.topic}, {$x.time}</p><{$h|default:'h2'}><a href="/blog/{$slug}">{$x.title}</a></{$h|default:'h2'}><p>{$x.intro}</p></div></article>

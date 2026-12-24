@@ -1,0 +1,53 @@
+// Scènes du hero : envoi, développement, scan, tirage, réception. Mêmes repères partout : --x pour l'avancement, cqw pour les tailles.
+.promise__print > p strong { font: inherit; font-weight: 750; background: var(--brand); padding: .1rem .5rem; margin-right: .35rem; }
+.sc { container-type: inline-size; user-select: none; -webkit-user-select: none;
+  &__zone, &__clip, &__back, &__front, &__mail, &__box, &__tray, &__red, &__wave, &__tape, &__torn { position: absolute; }
+  &__knob { position: absolute; left: var(--x); top: 50%; translate: -50% -50%; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: #fff; box-shadow: 0 1px 5px rgba(20, 20, 20, .45); transition: opacity .3s; &::after { content: '›'; font: 700 1.5rem/1 Archivo, sans-serif; padding-bottom: .15rem; } } }
+
+// Envoi : les films rentrent dans l'enveloppe, l'enveloppe dans une boîte aux lettres de rue
+.sc__art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sc--envoi { --poste: #ffce00; --bleu: #1d3f8f; background: #e9e2d3;
+  .wall { stroke: #d6ccb8; stroke-width: 5; fill: none; }
+  .post { fill: var(--poste); filter: drop-shadow(0 10px 14px rgba(20, 20, 20, .35)); transform-origin: 840px 690px; text { font: 800 40px/1 Poppins, sans-serif; text-anchor: middle; fill: var(--bleu); letter-spacing: 3px; } circle { fill: var(--bleu); }
+    &__cap { fill: #f2bd00; } &__slot { fill: var(--ink); } &__lip { stroke: #fff2ad; stroke-width: 7; } &__card { fill: #fff; stroke: var(--bleu); stroke-width: 6; } &__key { stroke: var(--bleu); stroke-width: 8; }
+    &__txt { transition: opacity .2s; text { font: 700 27px/1 Archivo, sans-serif; letter-spacing: 0; } path { stroke: #b9c1cf; stroke-width: 9; } } &__ok { fill: none; stroke: var(--bleu); stroke-width: 26; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 230; stroke-dashoffset: 230; opacity: 0; } }
+  .sc__drop { position: absolute; inset: 19cqw 0 0; overflow: hidden; }
+  .sc__send { position: absolute; left: calc(20cqw + var(--n) * .52cqw); top: 15cqw; width: 30cqw; height: 19cqw; translate: -50% 0; transition: transform .7s cubic-bezier(.5, 0, .6, 1); > i, > div { position: absolute; inset: 0; background: #cfc9bb; } > div { background: #fff; box-shadow: 0 1cqw 2.2cqw rgba(20, 20, 20, .3); }
+    > span { position: absolute; left: 3cqw; top: -11cqw; display: flex; transform: translateY(min(var(--x) * 1.6, 100%)); } .ill { width: 12cqw; --t: var(--brand); --trait: var(--ink); }
+    img { position: absolute; left: 2.5cqw; top: 2.5cqw; width: 10cqw; height: auto; } b { position: absolute; right: 3cqw; bottom: 3cqw; width: 13cqw; height: 4cqw; background: linear-gradient(var(--ink) 0 0) 0 0 / 100% .7cqw no-repeat, linear-gradient(var(--ink) 0 0) 0 100% / 65% .7cqw no-repeat; } }
+  .sc__zone { left: 20cqw; width: 52cqw; top: 28cqw; height: 31cqw; }
+  &.is-done { .sc__knob { opacity: 0; } .sc__send { transform: translateY(-36cqw); } .post { animation: gulp .4s .6s; &__txt { opacity: 0; transition-delay: .6s; } &__ok { opacity: 1; stroke-dashoffset: 0; transition: stroke-dashoffset .4s .7s, opacity 0s .7s; } } } }
+@keyframes gulp { 30% { transform: scale(1.02, .98); } 65% { transform: scale(.99, 1.015); } }
+
+// Développement : le film vierge zigzague dans trois bains et ressort avec ses images
+.sc--dev { background: radial-gradient(circle at 85% 45%, #fff, var(--mist) 75%);
+  .sc__zone { inset: 0 5.5cqw 0 8.5cqw; }
+  .zig { fill: none; } .zig--cut { stroke: #fff; stroke-width: 102; stroke-dasharray: 100 200; stroke-dashoffset: calc(100 - var(--n)); } .zig--holes { stroke: #f7f9f8; stroke-dasharray: 12 13; stroke-dashoffset: calc(var(--n) * -31.45); }
+  .view, .grip { offset-path: path('M100 150H184A56 56 0 0 1 240 206V500A56 56 0 0 0 352 500V206A56 56 0 0 1 464 206V500A56 56 0 0 0 576 500V206A56 56 0 0 1 688 206V500A56 56 0 0 0 800 500V206A56 56 0 0 1 856 150H1098'); }
+  .view { offset-distance: calc(var(--n) * 1% - 60px - var(--i) * 112px); } .grip { offset-distance: calc(var(--n) * 1%); offset-rotate: 0deg; filter: drop-shadow(0 3px 6px rgba(20, 20, 20, .45)); circle { fill: #fff; } path { fill: none; stroke: var(--ink); stroke-width: 11; } }
+  .tank { path { fill: rgba(254, 177, 37, .45); } &--b path { fill: rgba(63, 154, 114, .34); } &--c path { fill: rgba(109, 179, 209, .4); } .tank__wall { fill: none; stroke: var(--ink); stroke-width: 11; } text { font: 750 40px/1 Archivo, sans-serif; font-stretch: 74%; text-anchor: middle; fill: var(--ink); } }
+  .roll { fill: var(--ink); } .can { fill: var(--ink); &__label { fill: var(--brand); } text { font: 800 54px/1 Poppins, sans-serif; text-anchor: middle; } }
+  .loupe { circle { fill: #fff; stroke: var(--ink); stroke-width: 12; } path { stroke: var(--ink); stroke-width: 26; stroke-linecap: round; } clipPath circle { stroke: none; } transform-origin: 1000px 450px; opacity: 0; transform: scale(.3); transition: opacity .25s, transform .45s cubic-bezier(.2, .9, .3, 1.3); }
+  &.is-done .loupe { opacity: 1; transform: none; } }
+
+// Tirage : lumière rouge, l'image monte quand on remue le bain ; on rallume à la fin
+.sc--tirage { background: #4a4d4c; touch-action: pan-y; cursor: grab; #rev { pointer-events: none; }
+  .sc__tray { inset: 4cqw 7cqw; background: #dfe5e4; border-radius: 3cqw; border: 2cqw solid #f8faf9; box-shadow: inset 0 1cqw 3cqw rgba(20, 20, 20, .45), 0 2cqw 4cqw rgba(0, 0, 0, .45); overflow: hidden; }
+  .sc__paper { position: absolute; inset: 4cqw 7cqw; background: #fdfdfb; padding: 2cqw; box-shadow: 0 .8cqw 2.4cqw rgba(20, 20, 20, .4); transform: translateX(calc(var(--d, 0) * 2.5cqw)) rotate(calc(-2deg + var(--d, 0) * 2.5deg)); transition: transform .45s ease-out; > div { height: 100%; overflow: hidden; }
+    img { opacity: var(--x); filter: grayscale(1) contrast(1.15) brightness(calc(170% - .7 * var(--x))); } }
+  .sc__wave { inset: -20%; background: repeating-radial-gradient(ellipse at 30% 20%, transparent 0 7cqw, rgba(255, 255, 255, .2) 8.5cqw, transparent 10cqw 15cqw); transform: translateX(calc(var(--d, 0) * -7cqw)); transition: transform .9s ease-out; }
+  .sc__red { inset: 0; background: radial-gradient(circle at 50% 35%, #ff3a22, #8d0d05 85%); mix-blend-mode: multiply; transition: opacity .7s; }
+  &.is-done { cursor: default; .sc__red { opacity: 0; } } }
+
+// Réception : on déchire la bande, les tirages sortent
+.sc--retour { background: var(--brand);
+  .sc__back { left: 7cqw; right: 7cqw; top: 25cqw; bottom: 4cqw; background: #cfc9bb; } .sc__front { left: 7cqw; right: 7cqw; top: 32cqw; bottom: 4cqw; background: #fff; box-shadow: 0 1.5cqw 3cqw rgba(90, 50, 0, .35);
+    img { position: absolute; left: 4cqw; top: 5cqw; width: 19cqw; height: auto; } i { position: absolute; right: 4cqw; top: 4cqw; width: 9cqw; height: 11cqw; background: var(--brand); border: .8cqw solid #fff; outline: .35cqw dashed var(--line-strong); } b { position: absolute; left: 40cqw; bottom: 5cqw; width: 26cqw; height: 6.2cqw; background: linear-gradient(var(--ink) 0 0) 0 0 / 100% 1cqw no-repeat, linear-gradient(var(--ink) 0 0) 0 50% / 80% 1cqw no-repeat, linear-gradient(var(--ink) 0 0) 0 100% / 55% 1cqw no-repeat; } }
+  .sc__mail { left: 12cqw; right: 12cqw; top: 33cqw; height: 25cqw; transition: transform .8s cubic-bezier(.2, .9, .3, 1.12); span { position: absolute; top: 0; width: 35cqw; height: 25cqw; background: #fff; padding: 1.2cqw; box-shadow: 0 .4cqw 1.6cqw rgba(20, 20, 20, .4); transition: rotate .8s; }
+    span:nth-child(2) { left: 5cqw; } span:nth-child(3) { right: 5cqw; } .sc__negs { left: 20cqw; width: 36cqw; height: 13cqw; background: #b9622a; display: flex; gap: 1cqw; padding: 1.5cqw 1cqw; img { flex: 1; min-width: 0; } } }
+  .sc__zone { left: 7cqw; right: 7cqw; top: 25cqw; height: 7.2cqw; #rev { top: 50%; height: max(100%, 3.5rem); translate: 0 -50%; } }
+  .sc__tape, .sc__torn { top: 0; height: 100%; background: linear-gradient(#fff, #f1eee6); } .sc__tape { left: var(--x); right: 0; border-bottom: .5cqw dashed var(--line-strong); } .sc__torn { left: 0; width: var(--x); transform-origin: 100% 100%; rotate: 11deg; background: linear-gradient(#e9e4d6, #fff); box-shadow: 0 .8cqw 1.4cqw rgba(90, 50, 0, .3); transition: transform .6s ease-in, opacity .5s .1s; }
+  &.is-done { .sc__mail { transform: translateY(-24cqw); span:nth-child(2) { rotate: -7deg; } span:nth-child(3) { rotate: 5deg; } .sc__negs { translate: 8cqw -7cqw; rotate: 3deg; } } .sc__torn { transform: translate(30cqw, -40cqw) rotate(30deg); opacity: 0; } .sc__knob { opacity: 0; } } }
+html:not(.js) { .sc__knob, .promise__print [data-hint] { display: none; } }
+@media (prefers-reduced-motion: reduce) { .sc *, .sc { transition: none !important; animation: none !important; } }
+@media (max-width: 40rem) { .promise__print > p strong { display: block; width: fit-content; margin: 0 auto .3rem; } }

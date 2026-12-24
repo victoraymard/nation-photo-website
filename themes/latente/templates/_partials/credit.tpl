@@ -1,0 +1,1 @@
+Photo : <a href="{$ph.page}" rel="noopener">{$ph.author}</a>, {if $ph.licenseUrl}<a href="{$ph.licenseUrl}" rel="noopener">{$ph.license}</a>{else}{$ph.license}{/if}
