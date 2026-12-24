@@ -1,0 +1,120 @@
+# Architecture des parcours
+
+Quatre parcours mènent de l'intention au panier. Ils partagent la même page, la même mécanique et la même commande. Les raisons de ces choix sont dans [conception.md](conception.md).
+
+## Vue d'ensemble
+
+```mermaid
+flowchart TD
+    A["Accueil, menu, fiches produit"] --> E["Développer mes films<br/>/parcours-argentique"]
+    A --> T["Tirer mes photos<br/>/parcours-tirages"]
+    A --> F["Acheter une pellicule<br/>/parcours-pellicules"]
+    A --> W["Réserver un atelier<br/>/parcours-ateliers"]
+    A --> S["Shop<br/>/shop"]
+    F --> P["Fiche produit"]
+    S --> P
+    E --> B["Panier<br/>/panier"]
+    T --> B
+    W --> B
+    P --> B
+    P -. "développement prérempli" .-> E
+    B -. "modifier une pochette" .-> E
+    B --> I["Identification<br/>/commande/identification"]
+    I --> C["Commande<br/>/commande"]
+    C --> K["Confirmation<br/>/commande/confirmation"]
+```
+
+## Mécanique commune
+
+1. Une seule question est ouverte. Les autres affichent leur réponse et restent modifiables, dans n'importe quel ordre.
+2. Le bouton principal indique « Continuer » tant qu'une question n'a pas été vue, puis l'action finale.
+3. L'aperçu, le récapitulatif et le total suivent chaque choix.
+4. À la validation, une réponse manquante rouvre la question concernée, avec un message.
+5. Le serveur contrôle à nouveau les choix et calcule le prix qui fait foi.
+
+| Rôle | Fichier |
+| --- | --- |
+| En-tête de question | `themes/latente/templates/funnel/step.tpl` |
+| Bouton de progression | `themes/latente/templates/funnel/nav.tpl` |
+| Ouverture, réponses, validation | fonction `funnel` dans `themes/latente/assets/js/theme.js` |
+| Routes et ajout au panier | `public/index.php` |
+
+## Développer mes films
+
+```mermaid
+flowchart LR
+    Q1["1. Film<br/>format, quantité"] --> Q2["2. Type de film<br/>procédé, traitement"] --> Q3["3. Images<br/>scan, négatifs"] --> Q4["4. Tirages<br/>format, finition"] --> Q5["5. Dépôt<br/>courrier ou boutique, délai"] --> V{"Quelque chose<br/>à rendre ?"}
+    V -- "oui" --> P["Panier"]
+    V -- "non" --> Q3
+```
+
+- Gabarit `funnel/envoi.tpl`, règles `src/Lab.php`, envoi vers `/panier/labo`.
+- Un appareil jetable n'accepte que la couleur C-41 ou le noir et blanc.
+- L'express prend 1 h en boutique pour un film couleur C-41 en traitement standard, hors « Autre format ». Sinon, 48 h au labo.
+- « Autre format » n'a pas de prix public : la pochette part au panier à confirmer. Les traitements poussé, croisé et inversible demandent aussi une confirmation.
+- `?format=120&process=bw` préremplit le parcours ; `?modifier={clé}` rouvre une pochette du panier.
+
+## Tirer mes photos
+
+```mermaid
+flowchart LR
+    Q1["1. Tirage"] --> Q2["2. Format"] --> Q3["3. Finition<br/>marge"] --> Q4["4. Photos<br/>exemplaires"] --> V{"Assez<br/>de photos ?"}
+    V -- "oui" --> P["Panier"]
+    V -- "non" --> Q4
+```
+
+- Gabarit `funnel/tirages.tpl`, règles `src/Prints.php`, envoi vers `/panier/tirage`.
+- Il faut une photo au minimum, deux pour un pêle-mêle, en JPEG, PNG ou WebP.
+- Sur les tirages classiques, la remise est de 10 % au-delà de 30 exemplaires, 20 % au-delà de 60 et 30 % au-delà de 100.
+- Une netteté insuffisante au format choisi est signalée, sans bloquer.
+- Les photos ne quittent pas le navigateur : seules les options rejoignent le panier. Ce parcours demande JavaScript.
+
+## Acheter une pellicule
+
+```mermaid
+flowchart LR
+    Q1["1. Appareil"] --> V{"Film<br/>instantané ?"}
+    V -- "non" --> Q2["2. Lumière"] --> Q3["3. Rendu"] --> R["Quatre pellicules<br/>au plus"]
+    V -- "oui" --> R
+    R --> F["Fiche produit<br/>ou ajout au panier"]
+    R --> L["Rayon filtré"]
+```
+
+- Gabarit `funnel/achat.tpl`, données `src/Catalog.php`.
+- Chaque réponse affiche le nombre de films restants ; celles qui n'en laissent aucun sont désactivées.
+- Sans JavaScript, le formulaire mène au rayon Pellicules, filtré.
+
+## Réserver un atelier
+
+```mermaid
+flowchart LR
+    Q1["1. Atelier"] --> Q2["2. Date<br/>ou carte cadeau"] --> V{"Date ou carte<br/>choisie ?"}
+    V -- "non" --> Q2
+    V -- "oui" --> Q3["3. Places<br/>ou nombre de cartes"] --> P["Panier"]
+```
+
+- Gabarit `funnel/ateliers.tpl`, règles `src/Workshops.php`, envoi vers `/panier/atelier`.
+- Aucune date n'est cochée d'avance. L'absence de choix est signalée à la validation.
+- Quatre places au maximum par réservation. Une date passée est refusée par le serveur.
+- La carte cadeau remplace la date : elle rejoint le panier comme un produit.
+- L'atelier de développement demande aussi si le film repart avec la personne ou reste au labo.
+- `?date={identifiant}` et `?type=dev`, `tirage` ou `contact` préremplissent le parcours.
+
+## Du panier à la confirmation
+
+```mermaid
+flowchart LR
+    B["Panier"] --> I{"Identification"}
+    I -- "connexion" --> C["Commande"]
+    I -- "nouveau compte" --> C
+    I -- "invité" --> C
+    C --> R{"Article<br/>à remettre ?"}
+    R -- "oui" --> D["Domicile ou boutique"] --> K["Confirmation<br/>et consignes"]
+    R -- "non" --> K
+```
+
+- Le retour à domicile coûte 4,90 €, un montant fictif. Le retrait en boutique est gratuit.
+- Si tous les films sont déposés en boutique, le retrait y est proposé d'office.
+- Une carte cadeau ou un atelier seul ne demande pas d'adresse.
+- La confirmation adapte ses consignes : étiquette d'envoi, dépôt en boutique ou matériel d'atelier.
+- Tout est simulé : le mot de passe n'est ni vérifié ni conservé, et aucun paiement n'a lieu.
