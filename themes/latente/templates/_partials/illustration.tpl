@@ -8,6 +8,16 @@
 <rect x="58" y="20" width="84" height="20" rx="6"/><rect x="58" y="160" width="84" height="20" rx="6"/><path d="M66 40h68v120H66z"/><path d="M66 76h68v50H66z" fill="var(--t)"/>{if $iso}<text x="100" y="112" class="s">{$iso}</text>{/if}
 {elseif $kind == 'cart110'}
 <path d="M42 58h36v14h44V58h36a20 20 0 0 1 20 20v44a20 20 0 0 1-20 20H42a20 20 0 0 1-20-20V78a20 20 0 0 1 20-20z"/><path d="M68 84h64v40H68z" fill="var(--t)"/>{if $iso}<text x="100" y="113" class="xs">{$iso}</text>{/if}<path d="M45 92v16M155 92v16"/>
+{elseif $kind == 'cart126'}
+<path d="M38 40h38v18h48V40h38a16 16 0 0 1 16 16v88a16 16 0 0 1-16 16h-38v-14H76v14H38a16 16 0 0 1-16-16V56a16 16 0 0 1 16-16z"/><path d="M72 74h56v56H72z" fill="var(--t)"/><path d="M46 84v34M154 84v34"/>
+{elseif $kind == 'sun'}
+<circle cx="100" cy="100" r="36" fill="var(--t)"/><path d="M100 24v20M100 156v20M24 100h20M156 100h20M46 46l15 15M139 139l15 15M154 46l-15 15M61 139l-15 15"/>
+{elseif $kind == 'cloud'}
+<circle cx="78" cy="78" r="28" fill="var(--t)"/><path d="M78 20v14M20 78h14M37 37l10 10M119 37l-10 10"/><path d="M70 164a27 27 0 0 1-2-54 36 36 0 0 1 69-8 31 31 0 0 1 9 62z"/>
+{elseif $kind == 'moon'}
+<path d="M118 32a70 70 0 1 0 50 98 58 58 0 0 1-50-98z" fill="var(--t)"/><path d="M152 44v24M140 56h24M176 88v12M170 94h12"/>
+{elseif $kind == 'sunmoon'}
+<circle cx="66" cy="66" r="24" fill="var(--t)"/><path d="M66 16v12M16 66h12M31 31l8 8M101 31l-8 8M31 101l8-8"/><path d="M142 92a44 44 0 1 0 36 62 38 38 0 0 1-36-62z" fill="var(--t)"/><path d="M168 32 32 176" stroke-dasharray="1 14"/>
 {elseif $kind == 'instant'}
 <g transform="rotate(-9 90 100)"><path d="M34 40h92v114H34z"/></g><g transform="rotate(6 118 104)"><path d="M70 46h94v116H70z"/><path d="M82 58h70v68H82z" fill="var(--t)"/><path d="m84 124 24-28 18 18 10-9 14 19"/></g>
 {elseif $kind == 'sheet'}

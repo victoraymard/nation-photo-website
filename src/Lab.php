@@ -4,7 +4,7 @@ final class Lab
 {
     public const UNIT=8;
     public const FORMATS=['135'=>['Pellicule 35 mm','canister','sun','La petite cartouche avec une languette'],'120'=>['Pellicule 120','roll','violet','Le rouleau de papier, sans boîtier'],'jetable'=>['Appareil jetable','disposable','red','Donnez-le entier, sans l’ouvrir'],'autre'=>['Autre format','cart110','green','110, 126, 127 ou plan-film']];
-    public const DROP=['poste'=>['Par courrier','post','Envoi offert depuis la France'],'boutique'=>['En boutique','store','Quatre adresses à Paris, une à Lyon']];
+    public const DROP=['poste'=>['Par courrier','post','Envoi offert depuis la France'],'boutique'=>['En boutique','store','Quatre à Paris, une à Lyon']];
     public const SHOPS=['nation'=>'Nation','halles'=>'Les Halles','monge'=>'Monge','lamartine'=>'Lamartine','lyon'=>'Lyon'];
     public const OTHER=['110'=>'Cassette 110','126'=>'Cassette 126','127'=>'Pellicule 127','4x5'=>'Plan-film 4×5','8x10'=>'Plan-film 8×10'];
     public const TREAT=['standard'=>'Standard','manuel'=>'Manuel, en cuve (+ 8 €)','pousse'=>'Poussé ou retenu','croise'=>'Croisé','inversible'=>'Inversible noir et blanc'];

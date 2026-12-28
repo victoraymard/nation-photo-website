@@ -156,17 +156,19 @@
     let cur = 0;
     const left = () => { const o = [...steps.keys()].map(i => (cur + 1 + i) % steps.length); return o.find(i => !seen.has(i) && !steps[i].hidden) ?? -1; };
     const paint = () => {
-      refresh();
-      steps.forEach((s, i) => { const on = i === cur, b = $('.q__b', s); s.classList.toggle('is-open', on); s.classList.toggle('is-done', !on && seen.has(i)); b.setAttribute('aria-expanded', on); on ? b.setAttribute('aria-disabled', 'true') : b.removeAttribute('aria-disabled'); $('[data-answer]', s).textContent = seen.has(i) ? answers[i]() : ''; });
+      refresh(cur);
+      // Une étape s'ouvre au clic seulement après avoir été atteinte avec « Continuer »
+      steps.forEach((s, i) => { const on = i === cur, b = $('.q__b', s); b.disabled = !seen.has(i); s.classList.toggle('is-open', on); s.classList.toggle('is-done', !on && seen.has(i)); b.setAttribute('aria-expanded', on); on ? b.setAttribute('aria-disabled', 'true') : b.removeAttribute('aria-disabled'); $('[data-answer]', s).textContent = seen.has(i) ? answers[i]() : ''; });
       next.textContent = left() < 0 ? end() : 'Continuer';
     };
     const open = i => {
       cur = i; seen.add(i); $('.q__body', steps[i]).append(nav); paint(); $('.q__b', steps[i]).focus({ preventScroll: true });
       // La question ouverte se place sous l'en-tête, ou sous l'aperçu quand il reste collé en haut (mobile)
-      const st = $('.stage--live', root), css = st && getComputedStyle(st), top = steps[i].getBoundingClientRect().top, gap = css?.position === 'sticky' ? st.offsetHeight + 8 : 96;
-      if (top < gap || steps[i].getBoundingClientRect().bottom > innerHeight) scrollBy({ top: top - gap, behavior: calm.matches ? 'auto' : 'smooth' });
+      const st = $('.stage--live', root), css = st && getComputedStyle(st), top = $('.q__b', steps[i]).getBoundingClientRect().top, gap = css?.position === 'sticky' ? st.offsetHeight + 8 : 96;
+      if (top < gap || $('.q__body', steps[i]).getBoundingClientRect().bottom > innerHeight) scrollBy({ top: top - gap, behavior: calm.matches ? 'auto' : 'smooth' });
     };
-    const forward = () => { const n = left(); if (n >= 0) return open(n); const bad = check(); if (bad >= 0) { if (bad !== cur) open(bad); return check(true); } done(); };
+    // Une réponse manquante se signale à son étape, avant d'ouvrir la suivante
+    const forward = () => { const bad = check(false, seen); if (bad === cur) return check(true, seen); const n = left(); if (n >= 0) return open(n); if (bad >= 0) { if (bad !== cur) open(bad); return check(true, seen); } done(); };
     if ($('#add')) $('#add').hidden = true; nav.hidden = false; $('.q__body', steps[0]).append(nav);
     steps.forEach((s, i) => $('.q__b', s).addEventListener('click', () => { if (i !== cur) open(i); }));
     next.addEventListener('click', forward);
@@ -199,17 +201,21 @@
     };
     // La table lumineuse et sa légende suivent les choix
     const show = () => {
-      const c = { 'is-bw': v('process') === 'bw', 'is-e6': v('process') === 'e6', 'is-120': ['120', 'autre'].includes(v('format')), 'is-roll': v('cut') === 'rouleau', 'no-film': v('cut') === 'aucun', 'no-scan': v('scan') === 'aucun', 'no-prints': v('prints') === 'aucun', 'is-margin': v('margin') === 'avec', 'is-mat': v('finish') === 'mat', 'size-lecture': v('prints') === 'lecture', 'size-13x19': v('prints') === '13x19' };
+      // Autre format : le dessin et le film de la table suivent le type choisi, 110 au départ
+      const kind = v('format') === 'autre' ? v('other') : '', sheet = ['4x5', '8x10'].includes(kind);
+      $$('[data-other]', lab).forEach(i => { i.hidden = i.dataset.other !== v('other'); });
+      const c = { 'is-bw': v('process') === 'bw', 'is-e6': v('process') === 'e6', 'is-120': v('format') === '120', 'is-110': kind === '110', 'is-126': kind === '126', 'is-127': kind === '127', 'is-sheet': sheet, 'is-8x10': kind === '8x10', 'is-roll': v('cut') === 'rouleau', 'no-film': v('cut') === 'aucun', 'no-scan': v('scan') === 'aucun', 'no-prints': v('prints') === 'aucun', 'is-margin': v('margin') === 'avec', 'is-mat': v('finish') === 'mat', 'size-lecture': v('prints') === 'lecture', 'size-13x19': v('prints') === '13x19' };
       Object.entries(c).forEach(([k, on]) => table.classList.toggle(k, on));
       const film = v('process') === 'e6' ? 'vos diapositives' : 'vos négatifs', g = [];
-      if (v('cut') !== 'aucun') g.push(film + (v('cut') === 'rouleau' ? (v('process') === 'e6' ? ' non coupées' : ' non coupés') : ' en bandes'));
+      if (v('cut') !== 'aucun') g.push(film + (sheet ? '' : v('cut') === 'rouleau' ? (v('process') === 'e6' ? ' non coupées' : ' non coupés') : ' en bandes'));
       if (v('scan') !== 'aucun') g.push('vos scans ' + { standard: 'standard', hd: 'HD', expert: 'sur mesure' }[v('scan')]);
       if (v('prints') !== 'aucun') g.push(v('prints') === 'lecture' ? 'vos tirages de lecture' : 'vos tirages ' + picked('prints'));
       $('#get').textContent = g.length ? list(g) + '.' : 'rien pour l’instant. Gardez vos négatifs, ou ajoutez un scan ou des tirages.'; return g.length;
     };
     const qty = $('#qty'), addLabel = $('#add').textContent;
     funnel({ refresh: () => { refresh(); if (show()) $('#nothing').textContent = ''; }, end: () => addLabel, done: () => lab.requestSubmit(),
-      check: tell => { if (!qty.checkValidity()) { if (tell) qty.reportValidity(); return 0; } if (show()) return -1; if (tell) { $('#nothing').textContent = 'Vous ne recevriez rien. Gardez vos négatifs, ou ajoutez un scan ou des tirages.'; $('[name=cut]:checked', lab).focus(); } return 2; },
+      // « Rien à recevoir » ne se juge qu'une fois les tirages proposés, à l'étape suivante
+      check: (tell, seen) => { if (!qty.checkValidity()) { if (tell) qty.reportValidity(); return 0; } if (show() || !seen.has(3)) return -1; if (tell) { $('#nothing').textContent = 'Vous ne recevriez rien. Gardez vos négatifs, ou ajoutez un scan ou des tirages.'; $('[name=cut]:checked', lab).focus(); } return 2; },
       answers: [() => (v('format') === 'autre' ? $('#other').selectedOptions[0].textContent : picked('format')) + (+qty.value > 1 ? ' × ' + qty.value : ''), () => picked('process') + (v('treat') === 'standard' ? '' : ', ' + low($('#treat').selectedOptions[0].textContent.replace(/ \(.*/, ''))), () => (v('scan') === 'aucun' ? 'Pas de scan' : 'Scan ' + (v('scan') === 'hd' ? 'HD' : low(picked('scan')))) + ', négatifs ' + low(picked('cut')), () => picked('prints') + (v('prints') === 'aucun' ? '' : ', ' + low(picked('finish')) + (v('margin') === 'avec' ? ', avec marge' : '')), () => (v('drop') === 'boutique' ? 'Boutique ' + $('#shop').selectedOptions[0].textContent.split(',')[0] : picked('drop')) + ', ' + low(picked('speed'))] });
   }
 
@@ -236,23 +242,25 @@
 
   const find = $('#find');
   if (find) {
-    const v = n => find.elements[n].value, films = $$('.pick'), steps = $$('.q').slice(1), inIso = (n, k) => !k || (k === 'bas' ? n > 0 && n < 200 : k === 'haut' ? n > 400 : !n || (n >= 200 && n <= 400));
-    let found = 0;
-    const match = (iso, p) => films.filter(f => f.dataset.cat === v('type') && inIso(+f.dataset.iso, iso) && (!p || f.dataset.p === p));
-    const refresh = () => {
-      const inst = v('type') === 'film-instantane';
-      if (inst) ['iso', 'process'].forEach(n => { $(`[name=${n}][value=""]`, find).checked = true; });
+    // Mêmes règles que Catalog::find : le nombre annoncé est celui du rayon
+    const v = n => find.elements[n].value, films = JSON.parse($('#films').textContent), steps = $$('.q').slice(1), inIso = (n, k) => !k || (k === 'bas' ? n > 0 && n < 200 : k === 'haut' ? n > 400 : n >= 200 && n <= 400);
+    // Couleur au départ. Sans JavaScript, « Les deux » reste coché, pour ne pas filtrer un rendu qui n'existe pas
+    $('[name=process][value=c41]', find).defaultChecked = true;
+    let found = 0, wish = v('process');
+    // Le rendu voulu est gardé : s'il manque pour un film, on propose le premier disponible, puis on y revient dès que possible
+    find.addEventListener('input', e => { if (e.target.name === 'process') wish = e.target.value; }); addEventListener('pageshow', () => { wish = v('process'); });
+    const match = (iso, p) => films.filter(f => f[0] === v('type') && inIso(f[1], iso) && (!p || f[2] === p)), inst = () => v('type') === 'film-instantane';
+    const refresh = cur => {
       const count = (n, fn) => $$(`[name=${n}]`, find).forEach(i => { const c = fn(i.value).length; i.disabled = !c; $('[data-n]', i.closest('label')).textContent = c ? c + (c > 1 ? ' films' : ' film') : 'Aucun'; if (!c && i.checked) $(`[name=${n}][value=""]`, find).checked = true; });
-      count('iso', x => match(x, '')); count('process', x => match(v('iso'), x));
-      steps.forEach(q => { q.hidden = inst; });
-      const ok = match(v('iso'), v('process')), top = ok.slice(0, 4); found = ok.length; films.forEach(f => { f.hidden = !top.includes(f); });
-      const told = v('iso') || v('process'); $('#res-t').textContent = !told ? `Nos ${found} pellicules ${{ 135: '35 mm', 120: 'moyen format', 110: 'de poche' }[v('type')] || 'instantanées'}` : found > 1 ? found + ' pellicules pour vous' : 'La pellicule pour vous'; $('#all').hidden = found <= 4; $('#all').textContent = `Voir les ${found} pellicules`;
-      $('#all').href = '/10-pellicules?type=' + encodeURIComponent(v('type')) + '&iso=' + v('iso') + '&process=' + v('process');
-      const look = inst ? 'instax' : v('process') === 'bw' ? 'labo3' : v('iso') === 'haut' ? 'portra1' : v('iso') || v('process') ? 'gold1' : 'films';
-      $$('.look').forEach(l => { l.hidden = l.dataset.look !== look; if (!l.hidden) $('#get').textContent = l.dataset.cap || 'Chaque pellicule a ses couleurs.'; });
+      steps.forEach(q => { q.hidden = inst(); });
+      if (!inst()) { count('iso', x => match(x, '')); $(`[name=process][value="${wish}"]`, find).checked = true; count('process', x => match(v('iso'), x)); if (v('process') !== wish) $$('[name=process]', find).find(i => !i.disabled).checked = true; }
+      found = (inst() ? match('', '') : match(v('iso'), v('process'))).length;
+      // L'image répond à la question ouverte : le format, puis la lumière, puis le rendu
+      const light = { bas: 'gold1', moyen: 'pos', haut: 'portra1' }[v('iso')], look = !cur ? 'f' + v('type') : cur === 1 ? light || 'jour-nuit' : { bw: 'labo3', c41: light || 'pos' }[v('process')] || 'deux';
+      $$('.look').forEach(l => { l.hidden = l.dataset.look !== look; if (!l.hidden) $('#get').textContent = cur === 2 && v('process') === 'c41' ? 'En couleur' : l.dataset.cap; });
     };
     funnel({ refresh, end: () => found > 1 ? `Voir les ${found} pellicules` : 'Voir la pellicule', answers: [() => picked('type'), () => picked('iso'), () => picked('process')],
-      done: () => { $('#results').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); $('#res-t').focus({ preventScroll: true }); } });
+      done: () => { const q = new URLSearchParams({ type: v('type') }); if (!inst()) ['iso', 'process'].forEach(n => { if (v(n)) q.set(n, v(n)); }); location.assign(find.getAttribute('action') + '?' + q); } });
   }
 
   const pr = $('#prints');
@@ -307,8 +315,9 @@
     const msg = (t, me, link) => { const p = document.createElement('p'); p.className = 'msg' + (me ? ' msg--me' : ''); p.textContent = t; if (link) { const a = document.createElement('a'); a.href = link[0]; a.textContent = link[1]; p.append(a); } log.append(p); return p; };
     const person = () => { log.append($('#chat-human').content.cloneNode(true)); };
     // Le sujet qui partage le plus de mots avec la question l'emporte ; à égalité, le premier de la liste
+    const settled = () => Promise.allSettled(chat.getAnimations().map(a => a.finished));
     const ask = t => {
-      const mine = msg(t, true); reply(t); chat.classList.add('is-talking'); log.scrollTop = mine.offsetTop - log.offsetTop; // la question reste en haut, la réponse se lit depuis son début
+      const mine = msg(t, true); reply(t); chat.classList.add('is-talking'); const top = () => { log.scrollTop = mine.offsetTop - log.offsetTop; }; top(); settled().then(top); // la question reste en haut, la réponse se lit depuis son début
     };
     const reply = t => {
       const n = t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -318,10 +327,15 @@
     };
     // Bulle : panneau non bloquant, Échap ou la croix rendent le focus à l'élément qui a ouvert le chat
     const bub = $('.js-chat'); let from = bub;
-    // Sans marge libre autour du contenu, pas de bulle flottante : le chat s'ouvre depuis l'en-tête, le menu ou le pied de page
-    $$('.js-chat-open').forEach(b => { b.hidden = false; b.addEventListener('click', () => { const m = nav.contains(b); if (m) menu(false); toggle(true, m ? mb : b); }); });
-    const toggle = (open, by = bub) => { if (open) { from = by; if (!chat.open) chat.show(); } else chat.close(); bub.setAttribute('aria-expanded', open); open ? input.focus({ preventScroll: true }) : from.focus(); };
-    bub.hidden = false; bub.addEventListener('click', () => toggle(!chat.open)); $('.chat__close').addEventListener('click', () => toggle(false));
+    // Le pied de page ouvre aussi le chat
+    $$('.js-chat-open').forEach(b => { b.hidden = false; b.addEventListener('click', () => toggle(true, b)); });
+    // La bulle grandit en panneau, puis le panneau se replie en bulle avant de se fermer
+    const toggle = (open, by = bub) => {
+      if (open) { from = by; chat.classList.remove('is-closing'); if (!chat.open) chat.show(); }
+      else { chat.classList.add('is-closing'); settled().then(() => { if (chat.classList.contains('is-closing')) { chat.close(); chat.classList.remove('is-closing'); } }); }
+      bub.setAttribute('aria-expanded', open); open ? input.focus({ preventScroll: true }) : from.focus();
+    };
+    bub.hidden = false; bub.addEventListener('click', () => toggle(!chat.open || chat.classList.contains('is-closing'))); $('.chat__close').addEventListener('click', () => toggle(false));
     chat.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); toggle(false); } });
     $$('.chat__quick button').forEach(b => b.addEventListener('click', () => ask(b.textContent)));
     // Champ de la FAQ : la question part dans le chat, qui y répond

@@ -43,10 +43,13 @@ function back(string $b): string { return preg_match('#^/(?![/\\\\])[\w./-]*$#',
 /** Aide : une seule source pour la page Aide et les réponses du chat. */
 function aide(string $root): array { return json_decode(file_get_contents("$root/data/aide.json"),true); }
 function posts(string $root): array { return json_decode(file_get_contents("$root/data/blog.json"),true); }
+/** Bandeau d'horaires : l'accueil et l'aide. Ailleurs, les horaires sont là où ils servent (boutiques, dépôt d'un film, confirmation). */
+const BAR=['/','/content/aide'];
 function show(string $tpl, array $v=[], int $code=200): void { global $sm,$cat,$path; http_response_code($code);
     global $root; $brand=json_decode(file_get_contents("$root/themes/latente/config/brand.json"),true); $v['title']=str_replace('Latente',$brand['name'],$v['title']??'Latente');
     $flash=$_SESSION['flash']??null; unset($_SESSION['flash']);
-    $sm->assign($v+['brand'=>$brand,'menu'=>array_intersect_key(Catalog::GROUPS,[10=>1,20=>1,40=>1,60=>1]),'cart'=>cart($cat),'token'=>$_SESSION['token'],'path'=>$path,'groups'=>Catalog::GROUPS,'flash'=>$flash,'checked'=>Catalog::CHECKED,'group'=>null,'q'=>'','found'=>[],'finding'=>false,'bar'=>Shops::summary($sh=Shops::load("$root/data/shops.json")),'contact'=>$sh['nation'],'aide'=>$h=aide($root),'aideJson'=>json_encode($h,JSON_HEX_TAG|JSON_HEX_AMP|JSON_UNESCAPED_UNICODE),'nav'=>nav($path,$v['group']??0),'consent'=>consent(),'photos'=>Catalog::photos(),'nl'=>$_SESSION['nl']??[]]); unset($_SESSION['nl']);
+    $sh=Shops::load("$root/data/shops.json");
+    $sm->assign($v+['brand'=>$brand,'menu'=>array_intersect_key(Catalog::GROUPS,[10=>1,20=>1,40=>1,60=>1]),'cart'=>cart($cat),'token'=>$_SESSION['token'],'path'=>$path,'groups'=>Catalog::GROUPS,'flash'=>$flash,'checked'=>Catalog::CHECKED,'group'=>null,'q'=>'','found'=>[],'finding'=>false,'bar'=>in_array($path,BAR,true)?Shops::summary($sh):'','contact'=>$sh['nation'],'aide'=>$h=aide($root),'aideJson'=>json_encode($h,JSON_HEX_TAG|JSON_HEX_AMP|JSON_UNESCAPED_UNICODE),'nav'=>nav($path,$v['group']??0),'consent'=>consent(),'photos'=>Catalog::photos(),'nl'=>$_SESSION['nl']??[]]); unset($_SESSION['nl']);
     header('Content-Type: text/html; charset=utf-8'); header("Content-Security-Policy: default-src 'self'; img-src 'self' blob:; style-src 'self' 'unsafe-inline'; frame-ancestors 'self'"); $sm->display($tpl); }
 function go(string $u): never { header("Location: $u",true,303); exit; }
 $str=fn(string $k,array $a)=>is_string($a[$k]??null)?trim($a[$k]):'';
@@ -96,7 +99,7 @@ case $path==='/developper': go('/parcours-argentique'.(($_SERVER['QUERY_STRING']
 case $path==='/parcours-argentique':
     $k=$str('modifier',$_GET); $edit=($_SESSION['cart'][$k]['type']??'')==='lab'; $draft=$_SESSION['draft']??null; unset($_SESSION['draft']); $o=$draft??($edit?$_SESSION['cart'][$k]['options']:Lab::clean($_GET));
     show('funnel/envoi.tpl',['title'=>'Faire développer mes films | Latente','o'=>$o,'key'=>$edit?$k:'','nothing'=>$draft!==null,'shops'=>$shops,'fast'=>Lab::fast($o),'lab'=>['drop'=>Lab::DROP,'format'=>Lab::FORMATS,'other'=>Lab::OTHER,'process'=>Lab::PROCESS,'treat'=>Lab::TREAT,'scan'=>Lab::SCAN,'scanner'=>Lab::SCANNERS,'prints'=>Lab::PRINTS,'speed'=>Lab::SPEED,'cut'=>Lab::CUT],'lines'=>Lab::lines($o),'unit'=>Lab::price($o),'quote'=>Lab::quote($o),'rules'=>json_encode(['process'=>Lab::PROCESS,'scan'=>Lab::SCAN,'prints'=>Lab::PRINTS],JSON_HEX_TAG|JSON_HEX_AMP|JSON_UNESCAPED_UNICODE)]); break;
-case $path==='/parcours-pellicules': show('funnel/achat.tpl',['title'=>'Acheter une pellicule | Latente','films'=>array_values(array_filter($cat->find(['group'=>10]),fn($p)=>in_array($p['cat'],['135','120','110','film-instantane'])))]); break;
+case $path==='/parcours-pellicules': show('funnel/achat.tpl',['title'=>'Acheter une pellicule | Latente','films'=>json_encode(array_map(fn($p)=>[(string)$p['cat'],$p['iso'],$p['process']],array_values(array_filter($cat->find(['group'=>10]),fn($p)=>in_array($p['cat'],['135','120','110','film-instantane'])))),JSON_HEX_TAG|JSON_HEX_AMP|JSON_UNESCAPED_UNICODE)]); break;
 case $path==='/parcours-tirages': $k=$str('modifier',$_GET); $edit=($_SESSION['cart'][$k]['type']??'')==='print'; $o=($edit?$_SESSION['cart'][$k]['options']:[])+['type'=>$str('type',$_GET),'format'=>'','finish'=>'brillant','margin'=>'sans','qty'=>1,'photos'=>0];
     show('funnel/tirages.tpl',['title'=>'Tirer mes photos | Latente','types'=>Prints::TYPES,'formats'=>Prints::FORMATS,'from'=>array_map('min',Prints::FORMATS),'start'=>$o['type'],'o'=>$o,'key'=>$edit?$k:'']); break;
 case $path==='/shop': $q=mb_substr($str('s',$_GET),0,80); show('catalog/shop.tpl',['finding'=>isset($_GET['s']),'q'=>$q,'found'=>$q===''?[]:$cat->find(['q'=>$q]),'title'=>'Shop | Latente','picks'=>$cat->many([2209,103,14629,2326,14507,21979,22276,22037])]); break;
@@ -133,6 +136,7 @@ case $path==='/content/prototype': show('cms/prototype.tpl',['title'=>'À propos
 case (bool)preg_match('#^/(\d+)-([a-z-]+)$#',$path,$m) && isset(Catalog::GROUPS[(int)$m[1]]):
     $gid=(int)$m[1]; $g=Catalog::GROUPS[$gid]; $f=['group'=>$gid]; foreach(['type','process','iso','sort'] as $k) $f[$k]=$str($k,$_GET);
     if(!isset($g['types'][$f['type']])) $f['type']=''; if(!isset(Catalog::LOOK[$f['process']])) $f['process']=''; if(!isset(Catalog::LIGHT[$f['iso']])) $f['iso']=''; if(!isset(Catalog::SORT[$f['sort']])) $f['sort']='';
+    if($f['type']==='film-instantane') $f['process']=$f['iso']=''; // ni procédé ni sensibilité : le parcours sans JavaScript les envoie quand même
     show('catalog/category.tpl',['title'=>($f['type']?$g['types'][$f['type']]:$g['name']).' | Latente','group'=>$gid,'g'=>$g,'f'=>$f,'products'=>$cat->find($f),'facets'=>$cat->facets($f,"/$gid-{$g['slug']}")]); break;
 case (bool)preg_match('#^/[a-z-]+/(\d+)-[a-z0-9-]+\.html$#',$path,$m) && ($p=$cat->get((int)$m[1])):
     if($p['cat']==='ateliers') go('/parcours-ateliers?date='.$p['id']);

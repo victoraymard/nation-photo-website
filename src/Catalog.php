@@ -4,7 +4,7 @@ final class Catalog
     public const CHECKED = '23 décembre 2026';
     public const GROUPS = [
         10 => ['slug'=>'pellicules','name'=>'Pellicules','intro'=>'Choisissez d’abord le format de votre appareil.','types'=>['135'=>'35 mm (135)','120'=>'Moyen format (120)','110'=>'Format 110','film-instantane'=>'Film instantané','plan-film'=>'Plan-film 4×5','super-8'=>'Super 8']],
-        20 => ['slug'=>'appareils','name'=>'Appareils','intro'=>'Jetables, compacts et instantanés.','types'=>['compact'=>'Compacts','jetable'=>'Jetables','appareil-instantane'=>'Instantanés']],
+        20 => ['slug'=>'appareils','name'=>'Appareils','intro'=>'','types'=>['compact'=>'Compacts','jetable'=>'Jetables','appareil-instantane'=>'Instantanés']],
         40 => ['slug'=>'accessoires','name'=>'Accessoires','intro'=>'Papier, chimie, piles, albums et livres : le nécessaire autour de la photo.','types'=>['papier'=>'Papier','chimie'=>'Chimie','piles'=>'Piles','albums'=>'Albums','livres'=>'Livres']],
         50 => ['slug'=>'ateliers','name'=>'Ateliers','intro'=>'Développer un film ou tirer sa première photo, en petit groupe.','types'=>['ateliers'=>'Ateliers']],
         60 => ['slug'=>'cartes-cadeaux','name'=>'Cartes cadeaux','intro'=>'Vous choisissez le montant, l’autre choisit ses photos.','types'=>['cartes-cadeaux'=>'Cartes cadeaux']],
