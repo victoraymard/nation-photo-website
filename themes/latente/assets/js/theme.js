@@ -244,6 +244,8 @@
   if (find) {
     // Mêmes règles que Catalog::find : le nombre annoncé est celui du rayon
     const v = n => find.elements[n].value, films = JSON.parse($('#films').textContent), steps = $$('.q').slice(1), inIso = (n, k) => !k || (k === 'bas' ? n > 0 && n < 200 : k === 'haut' ? n > 400 : n >= 200 && n <= 400);
+    // Couleur au départ. Sans JavaScript, « Les deux » reste coché, pour ne pas filtrer un rendu qui n'existe pas
+    $('[name=process][value=c41]', find).defaultChecked = true;
     let found = 0, wish = v('process');
     // Le rendu voulu est gardé : s'il manque pour un film, on propose le premier disponible, puis on y revient dès que possible
     find.addEventListener('input', e => { if (e.target.name === 'process') wish = e.target.value; }); addEventListener('pageshow', () => { wish = v('process'); });

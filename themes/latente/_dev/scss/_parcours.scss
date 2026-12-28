@@ -1,8 +1,7 @@
 // Parcours : une page du site, bâtie comme une fiche produit. À gauche ce que l'on reçoit et le prix, à droite les questions.
 @media (scripting: none) { .js-only { display: none !important; } .q .q__m, .q .q__a, .q .q__t { display: none; } .q .q__q { display: block; } }
 
-// Un choix fait se signale partout de la même façon : cadre noir et fond teinté
-.cfg { --pick: color-mix(in srgb, var(--brand) 14%, #fff); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--s6) clamp(2rem, 4vw, 4rem); align-items: start;
+.cfg { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--s6) clamp(2rem, 4vw, 4rem); align-items: start;
   &__side { position: sticky; top: 6rem; display: grid; gap: var(--s3); }
   &__nav { display: flex; margin-top: var(--s6); .btn { min-width: 15rem; min-height: 3.25rem; } } &__sum-l { display: none; }
   .hint { margin-top: var(--s2); } .aside-link { margin-top: var(--s4); font-size: var(--t-sm); a { display: inline-block; padding: .3rem 0; } } }
@@ -24,7 +23,7 @@
 .cfg .opts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); &--1 { grid-template-columns: minmax(0, 1fr); } }
 .cfg .opt { --t: #dfe3e3; grid-template-columns: minmax(0, 1fr) 1.35rem; gap: .1rem var(--s3); align-content: center; padding: var(--s3) var(--s4);
   > input { grid-column: -2; grid-row: 1; } .opt__t { grid-column: 1; grid-row: 1; line-height: 1.3; } .opt__d, .opt__p { grid-column: 1 / -1; grid-row: auto; } .opt__p { white-space: normal; font-size: var(--t-sm); &:empty { display: none; } }
-  &:has(:checked) { --t: var(--brand); box-shadow: inset 0 0 0 2px var(--ink); background: var(--pick); } }
+  &:has(:checked) { --t: var(--brand); } }
 .cfg .opts--v .opt { grid-template-columns: 4.75rem minmax(0, 1fr) 1.35rem; min-height: 6.75rem; grid-template-rows: 1fr auto auto auto 1fr; > .ill, > .thumb { grid-column: 1; grid-row: 1 / -1; align-self: center; width: 100%; } > input { grid-row: 1 / -1; align-self: start; } .opt__t { grid-column: 2; grid-row: 2; } .opt__d { grid-column: 2; grid-row: 3; } .opt__p { grid-column: 2; grid-row: 4; } }
 .thumb { display: block; aspect-ratio: 1; overflow: hidden; background: #fff; img { width: 100%; height: 100%; object-fit: cover; display: block; }
   &--bw img { filter: grayscale(1) contrast(1.15); } &--all { position: relative; img { filter: grayscale(1) contrast(1.15); } &::after { content: ''; position: absolute; inset: 0; background: url('../photos/pos.jpg') center / cover; clip-path: polygon(0 0, 100% 0, 0 100%); } }

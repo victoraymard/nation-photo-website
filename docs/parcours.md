@@ -87,7 +87,7 @@ flowchart LR
 - Le parcours se termine sur `/10-pellicules`, avec le format, la lumière et le rendu déjà filtrés. Le rendu « Couleur » est coché par défaut ; s'il n'existe pas pour le film choisi, le premier rendu disponible le remplace.
 - L'aperçu suit la question ouverte : le film et la taille de son image, puis la lumière, puis le rendu.
 - Un film instantané n'a ni lumière ni rendu : le rayon ignore ces deux filtres.
-- Sans JavaScript, le formulaire mène au rayon Pellicules, filtré.
+- Sans JavaScript, le formulaire mène au rayon Pellicules, filtré ; « Les deux me vont » est alors coché, pour ne pas filtrer un rendu qui n'existe pas. Seule combinaison sans résultat : une cassette 110 de plus de 400 ISO, absente du catalogue.
 
 ## Réserver un atelier
 
