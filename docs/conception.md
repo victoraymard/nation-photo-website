@@ -20,7 +20,7 @@ Le prototype n'est pas un thème installable en l'état : les variables devront 
 | --- | --- |
 | Le tunnel demande « basique ou expert » avant de parler du film | Un seul parcours d'envoi ; les réglages experts sont des listes facultatives, déjà réglées sur Standard |
 | Le prix démarre à 0,00 € | Prix détaillé visible dès la première étape, recalculé à chaque choix |
-| La bulle de chat recouvre une partie des options | Bulle flottante seulement si la marge peut la contenir (dès 1 440 px) ; en dessous, « Poser une question » dans l'en-tête ou le menu, et partout au pied de page ; panneau non bloquant |
+| La bulle de chat recouvre une partie des options | Bulle en bas à droite sur toutes les pages, absente du menu ; au clic, elle grandit et devient le panneau de question, qui se replie en bulle à la fermeture ; dans les parcours, elle se place au-dessus de la barre de total sur petit écran, et les prix du récapitulatif se décalent quand la marge ne la contient pas ; « Poser une question » reste au pied de page ; panneau non bloquant |
 | Des avis récents signalent l'absence de consignes d'envoi | Consignes et étiquette affichées dès la confirmation |
 | Des avis récents évoquent le cas des films vierges | Règle de l'avoir écrite dans la pochette, avant l'achat |
 | 62 liens ou boutons sans nom accessible détectés sur l'accueil, blanc sur orange clair | Noms accessibles, contrastes vérifiés, focus visible |
@@ -33,21 +33,22 @@ Ces constats viennent d'une inspection et d'avis publics, pas d'entretiens. Ils 
 | --- | --- | --- |
 | Faire développer mes films | Film et quantité, type, images et négatifs, tirages, dépôt et délai | Table lumineuse : négatifs, scan et tirages réellement commandés |
 | Tirer mes photos | Tirage, format, finition, photos | Le tirage au format choisi, avec la photo du client dès qu'il l'ajoute |
-| Acheter une pellicule | Appareil, lumière, rendu | Une photo prise avec un film proche, puis les cards du shop |
+| Acheter une pellicule | Appareil, lumière, rendu | Le film et la taille de son image, puis une photo selon la lumière et le rendu. Le parcours finit dans le shop, filtré |
 | Réserver un atelier | Atelier, date, places | Le labo ; la date, l'horaire et l'adresse sont sous la photo, jamais dessus |
 
 Un parcours est une page du site, pas un assistant à part. Règles communes :
 
-- même en-tête, bandeau, titre, pied de page et logique que le shop. Les choix sont à gauche, dans le sens de lecture ; l'image, le récapitulatif et le total à droite, comme au panier ;
-- une question ouverte à la fois. Les autres se résument à leur réponse, avec « Modifier ». Toutes sont accessibles, sans ordre imposé ;
+- même en-tête, titre, pied de page et logique que le shop. Les choix sont à gauche, dans le sens de lecture ; l'image, le récapitulatif et le total à droite, comme au panier ;
+- une question ouverte à la fois. Les autres se résument à leur réponse, avec « Modifier ». Une étape se débloque quand on l'atteint avec « Continuer », puis reste accessible. Les étapes restent en colonne : une barre horizontale a été essayée puis écartée, trop chargée. Faire tenir chaque écran sans défiler (16/9 à 125 %) a aussi été essayé puis écarté, dans les parcours et les tarifs : rendu trop dense ;
+- un choix fait se signale par un cadre noir et un fond légèrement teinté, sans barre orange. L'orange plein est réservé à l'étape ouverte et au bouton principal ;
 - un seul bouton jaune : « Continuer » tant qu'une question n'a pas été vue, puis « Ajouter au panier », où que l'on soit ;
 - une commande qui ne rendrait rien (ni négatifs, ni scan, ni tirage) est arrêtée, avec la marche à suivre ;
 - le dépôt arrive en dernier, à côté du délai, car l'express 1 h n'existe qu'en boutique ;
-- sur mobile, l'aperçu reste en haut de l'écran pour le développement et les tirages ; le total et le bouton restent en bas.
+- sur mobile, l'aperçu reste en haut de l'écran pour le développement, les tirages et les pellicules ; le total et le bouton restent en bas.
 
 Remplace la version « une question par écran » : bande de film à étapes verrouillées, en-tête réduit, sans pied de page ni photo. L'aperçu est une illustration : il ne simule ni le rendu d'un film, ni la netteté d'un scan. À vérifier par un test : « commandez un développement avec tirages », puis « changez le type de film ».
 
-Le menu compte six entrées : Développement, Tirages, Pellicules (les trois questions), Shop, Ateliers, Tarifs. Le Shop regroupe pellicules, appareils, accessoires et cartes cadeaux. Horaires dans le bandeau, l'accueil et la page Boutiques.
+Le menu compte six entrées : Développement, Tirages, Pellicules (les trois questions), Shop, Ateliers, Tarifs. Le Shop regroupe pellicules, appareils, accessoires et cartes cadeaux. Le bandeau d'horaires n'apparaît que sur l'accueil et l'aide : ailleurs, il distrait. Les horaires se lisent là où ils servent : page Boutiques, étape Dépôt du développement, confirmation d'un dépôt en boutique.
 
 Les tarifs se lisent par catégorie : cinq onglets, et tous les prix de la catégorie choisie juste en dessous. Les blocs partagent la même place, donc la page ne bouge pas quand on change d'onglet. Le paiement demande de se connecter, de créer un compte ou de continuer en invité ; l'espace client reste à faire. Numérisation et retirage de négatifs restent au catalogue, avec un lien depuis les parcours. Les photos choisies ne quittent pas le navigateur : l'envoi réel reste à brancher.
 

@@ -26,10 +26,11 @@ flowchart TD
 
 ## Mécanique commune
 
-1. Une seule question est ouverte. Les autres affichent leur réponse et restent modifiables, dans n'importe quel ordre.
+1. Une seule question est ouverte. Une étape s'ouvre au clic seulement après avoir été atteinte avec « Continuer » ; ensuite, sa réponse reste affichée et modifiable. Une ligne du panier rouverte avec `?modifier=` donne accès à toutes les étapes.
+   Les étapes se suivent en colonne ; celles à venir sont grisées.
 2. Le bouton principal indique « Continuer » tant qu'une question n'a pas été vue, puis l'action finale.
 3. L'aperçu, le récapitulatif et le total suivent chaque choix.
-4. À la validation, une réponse manquante rouvre la question concernée, avec un message.
+4. Une réponse manquante est signalée à son étape, avant d'ouvrir la suivante. À la validation, elle rouvre la question concernée, avec un message.
 5. Le serveur contrôle à nouveau les choix et calcule le prix qui fait foi.
 
 | Rôle | Fichier |
@@ -51,8 +52,9 @@ flowchart LR
 - Gabarit `funnel/envoi.tpl`, règles `src/Lab.php`, envoi vers `/panier/labo`.
 - Un appareil jetable n'accepte que la couleur C-41 ou le noir et blanc.
 - L'express prend 1 h en boutique pour un film couleur C-41 en traitement standard, hors « Autre format ». Sinon, 48 h au labo.
+- « Autre format » s'ouvre sur la cassette 110. Le dessin et la table lumineuse suivent le type choisi : 110, 126, 127, plan-film.
 - « Autre format » n'a pas de prix public : la pochette part au panier à confirmer. Les traitements poussé, croisé et inversible demandent aussi une confirmation.
-- Une pochette sans négatifs, ni scan, ni tirage est refusée, dans le navigateur et par le serveur, avec un message sous le choix des négatifs.
+- Une pochette sans négatifs, ni scan, ni tirage est refusée, dans le navigateur et par le serveur, avec un message sous le choix des négatifs. Le navigateur attend que l'étape Tirages ait été vue : on peut ne vouloir que des tirages.
 - `?format=120&process=bw` préremplit le parcours ; `?modifier={clé}` rouvre une pochette du panier.
 
 ## Tirer mes photos
@@ -76,14 +78,15 @@ flowchart LR
 ```mermaid
 flowchart LR
     Q1["1. Appareil"] --> V{"Film<br/>instantané ?"}
-    V -- "non" --> Q2["2. Lumière"] --> Q3["3. Rendu"] --> R["Quatre pellicules<br/>au plus"]
+    V -- "non" --> Q2["2. Lumière"] --> Q3["3. Rendu"] --> R["Rayon Pellicules<br/>filtré"]
     V -- "oui" --> R
-    R --> F["Fiche produit<br/>ou ajout au panier"]
-    R --> L["Rayon filtré"]
 ```
 
 - Gabarit `funnel/achat.tpl`, données `src/Catalog.php`.
-- Chaque réponse affiche le nombre de films restants ; celles qui n'en laissent aucun sont désactivées.
+- Chaque réponse affiche le nombre de films restants ; celles qui n'en laissent aucun sont désactivées. Le nombre annoncé sur le bouton est celui du rayon.
+- Le parcours se termine sur `/10-pellicules`, avec le format, la lumière et le rendu déjà filtrés. Le rendu « Couleur » est coché par défaut ; s'il n'existe pas pour le film choisi, le premier rendu disponible le remplace.
+- L'aperçu suit la question ouverte : le film et la taille de son image, puis la lumière, puis le rendu.
+- Un film instantané n'a ni lumière ni rendu : le rayon ignore ces deux filtres.
 - Sans JavaScript, le formulaire mène au rayon Pellicules, filtré.
 
 ## Réserver un atelier
@@ -96,7 +99,7 @@ flowchart LR
 ```
 
 - Gabarit `funnel/ateliers.tpl`, règles `src/Workshops.php`, envoi vers `/panier/atelier`.
-- Aucune date n'est cochée d'avance. L'absence de choix est signalée à la validation.
+- Aucune date n'est cochée d'avance. « Continuer » demande une date avant de passer aux places.
 - Quatre places au maximum, et une seule réservation par date : la dernière remplace la précédente. L'ajout au panier d'un produit ne permet pas de contourner cette règle. Une date passée est refusée par le serveur.
 - La carte cadeau remplace la date : elle rejoint le panier comme un produit.
 - L'atelier de développement demande aussi si le film repart avec la personne ou reste au labo.

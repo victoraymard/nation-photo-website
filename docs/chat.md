@@ -6,8 +6,8 @@ Le chat est une aide automatique locale : il compare la question à une liste de
 
 On l'ouvre par :
 
-- la bulle flottante (`.js-chat`), si la marge de la page peut la contenir ;
-- les liens « Poser une question » de l'en-tête, du menu et du pied de page (`.js-chat-open`) ;
+- la bulle flottante (`.js-chat`), en bas à droite de toutes les pages, qui se transforme en panneau au clic ;
+- le lien « Poser une question » du pied de page (`.js-chat-open`) ;
 - le champ de question de l'accueil (`.js-ask`), qui transmet directement la question.
 
 « Parler à une personne » donne le téléphone et les boutiques. Une réponse humaine dans le chat demande un prestataire.

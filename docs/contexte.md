@@ -40,10 +40,10 @@ Un même parcours sert les deux : options courantes visibles, réglages experts 
 | --- | --- | --- |
 | Entrer par l'intention : développer, tirer, acheter, réserver | Un débutant connaît son besoin, pas les rayons | Une grille de dix entrées égales |
 | Un seul parcours de développement | Personne n'a à se classer avant de commencer | Le choix « basique ou expert » |
-| Toutes les questions sur une page, une seule ouverte | On voit ses réponses et on les corrige librement | Une question par écran, avec étapes verrouillées |
+| Toutes les questions sur une page, une seule ouverte ; une étape se débloque avec « Continuer » | On avance dans l'ordre, puis on corrige librement ses réponses | Une question par écran |
 | Prix complet dès l'arrivée, scan standard compris | Le montant ne surprend pas au panier | Un compteur qui part de 0 € |
 | Dépôt demandé en dernier | L'express 1 h dépend de la boutique et du délai | Le dépôt en première question |
-| Le parcours pellicule se termine par quatre films au plus | Trois réponses réduisent le choix sans l'imposer | Envoyer vers le rayon complet |
+| Le parcours pellicule se termine dans le rayon, déjà filtré | Trois réponses réduisent le choix ; les filtres restent modifiables | Une sélection de quatre films au plus, dans le parcours |
 | Commande possible en invité | Le compte n'apporte rien à une première commande | Un compte obligatoire |
 | Accueil qui oriente, détails sur les pages dédiées | Un message par section se lit mieux | Le carrousel, le chat ouvert à l'arrivée |
 

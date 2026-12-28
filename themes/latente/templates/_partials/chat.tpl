@@ -1,5 +1,6 @@
 {include file='_partials/chat-button.tpl'}
 <dialog class="chat" id="chat" aria-labelledby="chat-t">
+  <span class="chat__ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M4 4h16v12h-9l-5 4v-4H4z"/></svg></span>
   <div class="chat__head"><h2 id="chat-t">Une question ?</h2><button type="button" class="chat__close" aria-label="Fermer le chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
   <p class="chat__note">Réponses automatiques tirées de notre aide. Démonstration : rien n’est envoyé.</p>
   <div class="chat__log" role="log" aria-label="Conversation" tabindex="0"><p class="msg">Bonjour. Dites-moi ce qui vous bloque, ou choisissez un sujet.</p></div>

@@ -7,7 +7,7 @@ h2, h3, .co legend { font-stretch: 74% !important; font-weight: 750; letter-spac
 .ill text { font: 800 38px Archivo, sans-serif; font-stretch: 80%; fill: var(--ink); stroke: none; text-anchor: middle; &.s { font-size: 31px; } &.xs { font-size: 26px; } } .ill rect, .ill path, .ill circle { vector-effect: none; }
 .opts .opt, .rayons li, .post, .article, .about { --t: var(--brand); } .opt:has(:disabled) .ill { opacity: .55; }
 
-.site-header { background: #fff; border: 0; &__row { gap: var(--s4); min-height: 5rem; } }
+.site-header { background: #fff; border: 0; &:not(:has(+ .bar)) { border-bottom: 1px solid var(--line); } &__row { gap: var(--s4); min-height: 5rem; } }
 .logo { flex: none; display: flex; align-items: center; min-height: 2.75rem; font: 800 1.25rem Poppins, sans-serif; text-decoration: none; margin-right: auto; img { width: auto; height: 3.5rem; display: block; } }
 .nav { margin: 0 var(--s4) 0 0; ul { display: flex; gap: .25rem; } a { display: flex; align-items: center; min-height: 2.75rem; padding: 0 .85rem; font-size: 1.1875rem; font-weight: 600; text-transform: uppercase; text-decoration: none; white-space: nowrap; &:hover { color: inherit; box-shadow: inset 0 -4px var(--line); } &[aria-current] { box-shadow: inset 0 -4px var(--brand); } } }
 .ico-link, .cart-link { display: flex; align-items: center; justify-content: center; min-width: 2.75rem; min-height: 2.75rem; color: var(--ink); text-decoration: none; } .cart-link { gap: .3rem; &__n { min-width: 1.6rem; height: 1.6rem; padding: 0 .35rem; border-radius: 1rem; background: var(--brand); display: grid; place-items: center; font-weight: 700; font-size: var(--t-sm); font-variant-numeric: tabular-nums; } }
@@ -51,7 +51,7 @@ body:has(.is-finding) .bubble { display: none; }
 
 
 .bubble { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 8; width: 3.5rem; height: 3.5rem; border: 2px solid var(--ink); border-radius: 50%; background: var(--brand); color: var(--ink); display: grid; place-items: center; cursor: pointer; box-shadow: 0 3px 12px rgba(20, 20, 20, .28); transition: background var(--mv), color var(--mv); &:hover { background: var(--ink); color: var(--brand); } }
-.chat { position: fixed; inset: auto 1.25rem 5.5rem auto; z-index: 9; width: min(23rem, calc(100vw - 2.5rem)); height: min(34rem, calc(100dvh - 7rem)); margin: 0; border: 2px solid var(--ink); border-radius: 12px; padding: 1.1rem; background: #fff; color: var(--ink); box-shadow: 0 10px 40px rgba(20, 20, 20, .3); &[open] { display: flex; flex-direction: column; gap: .6rem; }
+.chat { position: fixed; inset: auto 1.25rem 1.25rem auto; z-index: 9; --bulle: 3.5rem; width: min(23rem, calc(100vw - 2.5rem)); height: min(34rem, calc(100dvh - 2.5rem)); margin: 0; border: 2px solid var(--ink); border-radius: 12px; padding: 1.1rem; background: #fff; color: var(--ink); box-shadow: 0 10px 40px rgba(20, 20, 20, .3); &[open] { display: flex; flex-direction: column; gap: .6rem; }
   &__head { display: flex; justify-content: space-between; align-items: center; } &__close { width: 2.75rem; height: 2.75rem; border: 0; background: none; cursor: pointer; svg { width: 1.6rem; margin: auto; stroke: currentColor; stroke-width: 2; stroke-linecap: round; } } &__note { font-size: var(--t-sm); color: var(--ink-2); } &__log { flex: 1; min-height: 5rem; overflow: auto; display: flex; flex-direction: column; gap: .6rem; padding: .3rem; }
   .msg { max-width: 88%; padding: .7rem 1rem; background: var(--brand); border-radius: 1.2rem 1.2rem 1.2rem .25rem; align-self: flex-start; a { display: block; font-weight: 650; padding: .4rem 0; } a:hover { color: inherit; } .state { display: block; &--on::before { background: var(--ink); } } &--me { align-self: flex-end; background: var(--ink); color: #fff; font-weight: 600; border-radius: 1.2rem 1.2rem .25rem 1.2rem; } } &.is-talking &__quick li:not(:has(.is-human)) { display: none; } &__quick { display: flex; flex-wrap: wrap; gap: .35rem; button { min-height: 2.75rem; padding: 0 .7rem; border: 1px solid var(--line-strong); border-radius: 2rem; background: #fff; cursor: pointer; font-size: var(--t-sm); &:hover { background: var(--mist); } &.is-human { border: 2px solid var(--ink); font-weight: 650; } } } &__form { display: flex; gap: .5rem; } }
 
@@ -63,17 +63,20 @@ body:has(.is-finding) .bubble { display: none; }
 @media (max-width: 56rem) { .grid--4 { grid-template-columns: 1fr 1fr; } .rayons, .combos { grid-template-columns: 1fr; } .combos strong { margin-top: .3rem; } }
 @media (max-width: 40rem) {
   .bar { .wrap { flex-wrap: wrap; gap: 0 .4rem; padding: .4rem 0; font-size: 1rem; } u { margin: 0; } } .rayons > li { grid-template-columns: 4.5rem 1fr; gap: var(--s3) var(--s4); padding: var(--s4); > div { display: contents; } ul, p { grid-column: 1 / -1; margin: 0; } } .stores li { grid-template-columns: 1fr; gap: var(--s3); padding: var(--s4); > div, .stores__a { grid-column: 1; grid-row: auto; } } .hours li { grid-template-columns: 6rem 1fr; .state { grid-column: 2; } }
-  .bubble { width: 3rem; height: 3rem; right: .9rem; bottom: .9rem; } .chat { inset: auto .75rem 4.5rem; width: auto; }
+  .bubble { width: 3rem; height: 3rem; right: .9rem; bottom: .9rem; } .chat { --bulle: 3rem; inset: auto .9rem .9rem auto; width: calc(100vw - 1.8rem); }
 }
-// La bulle ne flotte que si la marge peut la contenir (5 rem de chaque côté du contenu)
-.chat-link { border: 0; padding: 0; background: none; cursor: pointer; } .nav__chat { display: none; }
 .site-footer li button { min-height: 2.75rem; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; text-align: left; &:hover { color: var(--red-l); text-decoration: underline; } }
-@media (min-width: 90rem) { .chat-link { display: none; } }
-@media (max-width: 89.99rem) { .bubble { display: none; } .chat { bottom: 1.25rem; } }
-@media (max-width: 66rem) { .chat-link { display: none; } .nav__chat { display: block; button { width: 100%; min-height: 3.1rem; padding: 0; border: 0; background: none; font: inherit; font-size: 1.375rem; font-weight: 600; text-align: left; text-transform: uppercase; cursor: pointer; } } }
-@media (max-width: 40rem) { .chat { inset: auto .75rem .75rem; } .bar { .wrap { flex-wrap: nowrap; min-height: 2.5rem; font-size: .9375rem; &::after { content: '›'; font-size: 1.375rem; line-height: 1; margin-top: -.2rem; } } u { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } } }
-@keyframes pose { from { opacity: 0; transform: translateY(1rem); } }
-.chat[open] { animation: pose var(--mv) var(--ease); }
+@media (max-width: 40rem) { .bar { .wrap { flex-wrap: nowrap; min-height: 2.5rem; font-size: .9375rem; &::after { content: '›'; font-size: 1.375rem; line-height: 1; margin-top: -.2rem; } } u { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } } }
+// La bulle devient le panneau : même coin, même trait, il part de sa taille et y revient. Le contenu ne paraît qu'une fois la place faite.
+@keyframes bulle-ouvre { from { width: var(--bulle); height: var(--bulle); padding: 0; border-radius: calc(var(--bulle) / 2); background: var(--brand); } }
+@keyframes bulle-ferme { to { width: var(--bulle); height: var(--bulle); padding: 0; border-radius: calc(var(--bulle) / 2); background: var(--brand); } }
+@keyframes bulle-contenu { 0%, 45% { opacity: 0; } }
+@keyframes bulle-icone { from { opacity: 1; } }
+.chat { &__ico { position: absolute; right: 0; bottom: 0; width: calc(var(--bulle) - 4px); height: calc(var(--bulle) - 4px); display: grid; place-items: center; opacity: 0; pointer-events: none; }
+  &[open] { overflow: clip; animation: bulle-ouvre var(--mv-l) var(--ease); > :not(.chat__ico) { animation: bulle-contenu var(--mv-l) linear; } > .chat__ico { animation: bulle-icone var(--mv) linear; } }
+  &.is-closing { animation: bulle-ferme var(--mv) var(--ease) forwards; > :not(.chat__ico) { opacity: 0; animation: none; } > .chat__ico { opacity: 1; animation: none; } } }
+body:has(.chat[open]:not(.is-closing)) .bubble { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .chat { &[open], &.is-closing, &[open] > * { animation: none !important; } } }
 @media print { .bubble, .chat, .bar { display: none !important; } }
 
 // Pied de page, compte, cookies
