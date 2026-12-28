@@ -8,7 +8,7 @@
 - **Pour quoi** : tester des parcours plus simples, puis pouvoir les porter sur PrestaShop.
 - **Avec quoi** : PHP 8.2+, Smarty 5, SCSS, JavaScript natif. Ni framework, ni base de données.
 - **Langue** : tout est en français, interface, commentaires et documentation.
-- **Branche de travail** : `refonte-v1`. Ne pas modifier `concept-latente`, qui conserve la première proposition.
+- **Branche de référence** : `main`. Partir de `main` à jour pour toute nouvelle branche. Ne pas modifier `concept-latente`, qui conserve la première proposition.
 
 `latente` est le nom de la première proposition. Il reste dans les chemins (`themes/latente/`), le nom de session et les titres de `public/index.php`, où `show()` le remplace par le nom de `brand.json`. Ce n'est pas un oubli : ne pas renommer sans demande.
 

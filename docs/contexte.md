@@ -21,7 +21,7 @@ Ces constats viennent d'une inspection et d'avis publics. **Aucun utilisateur n'
 | Version | Branche | Principe |
 | --- | --- | --- |
 | Concept Latente | `concept-latente` | Marque, textes et dessins originaux, à partir de l'offre réelle |
-| Refonte v1 | `refonte-v1` | Marque de Nation Photo, quatre parcours, accueil et shop repensés |
+| Refonte v1 | `main` | Marque de Nation Photo, quatre parcours, accueil et shop repensés |
 
 La seconde part du code de la première, d'où le nom `latente` dans les chemins.
 

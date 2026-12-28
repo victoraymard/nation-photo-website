@@ -116,4 +116,4 @@ php scripts/build-catalog.php
 ## Branches
 
 - `concept-latente` : première proposition, conservée telle quelle
-- `refonte-v1` : cette refonte
+- `main` : cette refonte, branche de référence
