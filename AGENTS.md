@@ -21,12 +21,15 @@
 | Étapes et règles d'un parcours | [docs/parcours.md](docs/parcours.md) |
 | Détail des choix d'interface, hypothèses, test utilisateur | [docs/conception.md](docs/conception.md) |
 | Aide automatique et prestataire de chat | [docs/chat.md](docs/chat.md) |
+| Mise en ligne sur Vercel, Redis | [docs/deploiement.md](docs/deploiement.md) |
 
 ## Où modifier quoi
 
 | Sujet | Fichiers |
 | --- | --- |
 | Route, panier, commande, en-têtes de sécurité | `public/index.php` |
+| Sessions et Redis | `src/Sessions.php` |
+| Conteneur Vercel | `Dockerfile.vercel`, `Caddyfile`, `.dockerignore` |
 | Règles et prix du développement | `src/Lab.php` et bloc `#lab` de `theme.js` |
 | Règles et prix des tirages | `src/Prints.php` et bloc `#prints` de `theme.js` |
 | Ateliers | `src/Workshops.php` et bloc `#work` de `theme.js` |
@@ -87,6 +90,7 @@ Ces valeurs sont écrites à plusieurs endroits. Les modifier ensemble :
 - Les dates d'atelier sont fixes, du 5 janvier au 30 mars 2027. Après cette date, le serveur refuse toute réservation : il faut de nouvelles références.
 - L'ouverture de l'accueil change au hasard. Pour une capture ou un test, forcer la scène : `/?etape=envoi`, `dev`, `scan`, `tirage` ou `retour`.
 - `src/Shops.php` dépend de l'heure réelle, des dimanches et des jours fériés.
+- `.dockerignore` est une liste fermée : un nouveau dossier lu par PHP doit y être ajouté, ainsi que dans `Dockerfile.vercel`. Une nouvelle extension PHP aussi, dans ce dernier.
 - Les gabarits compilés sont dans `var/`. En cas d'affichage périmé, vider `var/compile`.
 
 ## Vérifier son travail
@@ -104,6 +108,8 @@ Il n'y a pas de tests automatisés. Après chaque modification :
 L'agent `product-designer` (`.claude/agents/product-designer.md`) contrôle la cohérence de l'interface, son utilisabilité et l'attrait de l'expérience. Le solliciter avant de concevoir un écran et après toute modification visible. Il recommande sans modifier les fichiers. Un problème critique ou majeur se corrige avant de commiter.
 
 L'agent `security-reviewer` (`.claude/agents/security-reviewer.md`) cherche les failles exploitables. Le solliciter après toute modification d'une route, d'un formulaire, du panier, de la session, d'un en-tête HTTP ou d'une dépendance, et avant une mise en ligne. Une faille critique ou élevée se corrige avant de commiter.
+
+L'agent `vercel-checker` (`.claude/agents/vercel-checker.md`) contrôle le conteneur, les sessions Redis et la configuration Vercel. Le solliciter après toute modification du conteneur ou des sessions, avant et après un déploiement. Un problème bloquant se corrige avant de déployer.
 
 Un outil qui ne gère pas les agents de Claude Code peut suivre ces fichiers comme des grilles de relecture.
 

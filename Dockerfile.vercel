@@ -1,0 +1,19 @@
+# Image servie par Vercel. Debian plutôt qu'Alpine : ses données ICU contiennent le français (dates des ateliers).
+FROM dunglas/frankenphp:1-php8.4-bookworm
+
+RUN install-php-extensions calendar intl mbstring redis opcache \
+ && cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
+ && echo "expose_php=Off" > "$PHP_INI_DIR/conf.d/zz-site.ini"
+
+WORKDIR /app
+COPY Caddyfile /etc/caddy/Caddyfile
+COPY vendor ./vendor
+COPY data ./data
+COPY src ./src
+COPY themes ./themes
+COPY public ./public
+
+# Seul le dossier temporaire est supposé accessible en écriture
+ENV PORT=80 SMARTY_COMPILE_DIR=/tmp/smarty XDG_CONFIG_HOME=/tmp XDG_DATA_HOME=/tmp
+
+CMD ["frankenphp", "run", "--config", "/etc/caddy/Caddyfile"]

@@ -12,15 +12,15 @@ if (str_starts_with($path, '/themes/latente/assets/')) {
     if ($f && str_starts_with($f, $base.'/') && isset($types[$ext])) { header('Content-Type: '.$types[$ext].'; charset=utf-8'); header('Cache-Control: no-cache'); readfile($f); return; }
     http_response_code(404); return;
 }
-require "$root/vendor/smarty/libs/Smarty.class.php"; require "$root/src/Catalog.php"; require "$root/src/Lab.php"; require "$root/src/Prints.php"; require "$root/src/Shops.php"; require "$root/src/Workshops.php";
+require "$root/vendor/smarty/libs/Smarty.class.php"; require "$root/src/Catalog.php"; require "$root/src/Lab.php"; require "$root/src/Prints.php"; require "$root/src/Sessions.php"; require "$root/src/Shops.php"; require "$root/src/Workshops.php";
 date_default_timezone_set('Europe/Paris');
-session_name('latente'); session_start(['use_strict_mode'=>true,'cookie_httponly'=>true,'cookie_samesite'=>'Lax']);
+if (!Sessions::start()) { http_response_code(503); header_remove('Set-Cookie'); /* le visiteur garde son panier après la panne */ header('Content-Type: text/html; charset=utf-8'); header('Cache-Control: no-store'); header('Retry-After: 30'); echo '<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Site momentanément indisponible</title><h1>Le site est momentanément indisponible</h1><p>Rechargez la page dans quelques instants.</p></html>'; return; }
 $_SESSION['token'] ??= bin2hex(random_bytes(16)); $_SESSION['cart'] ??= [];
 // Un panier ouvert avant une évolution du parcours est complété avec les valeurs par défaut
 foreach ($_SESSION['cart'] as $k=>$i) if(($i['type']??'')==='lab') $_SESSION['cart'][$k]['options']=Lab::clean($i['options']);
 if (isset($_SESSION['order']) && !isset($_SESSION['order']['cart']['back'],$_SESSION['order']['dropShops'])) unset($_SESSION['order']);
 $cat = new Catalog("$root/data/products.json");
-$sm = new Smarty\Smarty(); $sm->setTemplateDir("$root/themes/latente/templates")->setCompileDir("$root/var/compile"); $sm->setEscapeHtml(true);
+$sm = new Smarty\Smarty(); $sm->setTemplateDir("$root/themes/latente/templates")->setCompileDir(getenv('SMARTY_COMPILE_DIR') ?: "$root/var/compile"); $sm->setEscapeHtml(true);
 $sm->registerPlugin('modifier', 'eur', fn($n)=>number_format((float)$n, fmod((float)$n,1.0)==0.0?0:2, ',', "\u{202F}")."\u{00A0}€");
 
 function cart(Catalog $c): array {
@@ -80,7 +80,7 @@ if ($post && $path==='/panier/modifier') { $qs=is_array($_POST['qty']??null)?$_P
 // --- Newsletter, cookies et identification (maquette : rien n'est stocké, le mot de passe n'est jamais lu au-delà de sa longueur)
 if ($post && $path==='/newsletter') { $m=mb_substr($str('email',$_POST),0,200); $_SESSION['nl']=filter_var($m,FILTER_VALIDATE_EMAIL)?['ok'=>'Adresse valide. Dans cette maquette, rien n’est enregistré ni envoyé.']:['err'=>'Saisissez une adresse complète, par exemple nom@exemple.fr.','email'=>$m]; go(back($str('back',$_POST)).'#newsletter'); }
 if ($post && $path==='/cookies') { $ch=$str('choix',$_POST); $v=$ch==='accepter'?'-as':($ch==='perso'?'-'.(isset($_POST['audience'])?'a':'').(isset($_POST['social'])?'s':''):'-');
-    setcookie('np_consent',$v,['expires'=>time()+15552000,'path'=>'/','httponly'=>true,'samesite'=>'Lax']); $_SESSION['flash']='Votre choix de cookies est enregistré.'; if($str('js',$_POST)){ unset($_SESSION['flash']); http_response_code(204); return; } go(back($str('back',$_POST))); }
+    setcookie('np_consent',$v,['expires'=>time()+15552000,'path'=>'/','secure'=>Sessions::https(),'httponly'=>true,'samesite'=>'Lax']); $_SESSION['flash']='Votre choix de cookies est enregistré.'; if($str('js',$_POST)){ unset($_SESSION['flash']); http_response_code(204); return; } go(back($str('back',$_POST))); }
 if (in_array($path,['/connexion','/commande/identification'],true)) { $co=$path!=='/connexion'; $mode=$str('mode',$post?$_POST:$_GET); if(!$post&&$co&&$mode!=='connexion') $mode='creer'; $m=mb_substr($str('email',$_POST),0,200); $err=[]; if($co&&!$_SESSION['cart']) go('/panier');
     if($post) { if($co&&$mode==='invite') { session_regenerate_id(true); $_SESSION['who']=['mode'=>'invite','email'=>'']; go('/commande'); }
         $mode=$mode==='creer'?'creer':'connexion'; $n=mb_strlen(is_string($_POST['mdp']??null)?$_POST['mdp']:'');

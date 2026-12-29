@@ -18,7 +18,7 @@ La maquette sert à tester ces idées avec de vrais utilisateurs. L'audit, les d
 
 ## Lancer
 
-Requis : PHP 8.2+ avec `intl` et `mbstring`, Node 20+. Smarty est inclus dans `vendor/`.
+Requis : PHP 8.2+ avec `calendar`, `intl` et `mbstring`, Node 20+. Smarty est inclus dans `vendor/`.
 
 ```bash
 npm install
@@ -34,7 +34,7 @@ Le site répond sur <http://localhost:8080>. Pendant le développement, `npm run
 | --- | --- | --- |
 | **Gabarits Smarty, rangés comme un thème PrestaShop** | C'est le moteur du site actuel : les gabarits pourront être repris | Les variables restent à relier aux contrôleurs et modules PrestaShop |
 | **Un contrôleur PHP unique, sans framework** | Il remplace PrestaShop en local et se lit d'une traite | Il est provisoire et ne doit pas partir en production |
-| **Données en JSON, panier en session** | Ni base de données ni installation | Pas de stock, de compte client ni d'historique de commande |
+| **Données en JSON, panier en session (Redis en ligne)** | Ni base de données ni installation | Pas de stock, de compte client ni d'historique de commande |
 | **JavaScript natif, un seul fichier** | Rien à charger de plus, cohabite avec le jQuery du site actuel | Pas de composants réutilisables prêts à l'emploi |
 | **Amélioration progressive** | L'essentiel fonctionne sans JavaScript, y compris l'envoi de films et la commande | Le choix des photos à tirer, lui, le demande |
 | **Prix recalculés côté serveur** | Le navigateur affiche le total, PHP fait foi | Une règle de prix modifiée doit l'être aux deux endroits |
@@ -63,6 +63,7 @@ Chaque requête passe par `public/index.php`. Il vérifie le jeton des formulair
 │   ├── Catalog.php           Produits, rayons, filtres et recherche
 │   ├── Lab.php               Développement : options et prix
 │   ├── Prints.php            Tirages : formats, prix et remises
+│   ├── Sessions.php         Sessions : disque en local, Redis en ligne
 │   ├── Shops.php             Boutiques : horaires et état d'ouverture
 │   └── Workshops.php         Ateliers : contenu, créneaux et places
 ├── data/
@@ -89,6 +90,7 @@ Chaque requête passe par `public/index.php`. Il vérifie le jeton des formulair
 │       ├── cms/              Tarifs, boutiques, aide, blog
 │       └── errors/           Messages et page introuvable
 ├── docs/                     Documentation
+├── Dockerfile.vercel         Image servie par Vercel, avec Caddyfile
 ├── vendor/                   Smarty
 └── var/                      Gabarits compilés, hors de Git
 ```
@@ -110,6 +112,7 @@ php scripts/build-catalog.php
 - [Contexte](docs/contexte.md) : histoire, décisions, état et suite du projet
 - [Parcours](docs/parcours.md) : étapes, règles et passage au panier
 - [Chat](docs/chat.md) : fonctionnement actuel et branchement d'un prestataire
+- [Déploiement](docs/deploiement.md) : mise en ligne sur Vercel, Redis et test de l'image
 - [Conception](docs/conception.md) : audit, décisions, hypothèses et plan de test
 - [AGENTS.md](AGENTS.md) : guide de reprise pour un LLM ou un nouveau développeur
 

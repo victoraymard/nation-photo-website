@@ -1,0 +1,10 @@
+*
+!Caddyfile
+!vendor
+!data
+!src
+!themes
+!public
+themes/latente/_dev
+**/.DS_Store
+**/.claude

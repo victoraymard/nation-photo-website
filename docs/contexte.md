@@ -1,6 +1,6 @@
 # Contexte de la refonte
 
-Ce document permet de reprendre le projet sans en connaître l'histoire. État au 24 décembre 2026. Les règles de travail sont dans [AGENTS.md](../AGENTS.md), le détail des choix d'interface dans [conception.md](conception.md).
+Ce document permet de reprendre le projet sans en connaître l'histoire. État au 29 décembre 2026. Les règles de travail sont dans [AGENTS.md](../AGENTS.md), le détail des choix d'interface dans [conception.md](conception.md).
 
 ## Point de départ
 
@@ -66,6 +66,7 @@ Un même parcours sert les deux : options courantes visibles, réglages experts 
 | Contrôleur unique `public/index.php` | Fait tourner la maquette sans installer PrestaShop | Il sera jeté, contrairement aux gabarits et styles |
 | Règles métier dans `src/`, séparées des gabarits | Elles se relisent et se portent à part | À transformer en module PrestaShop |
 | JSON et session | Aucune installation | Ni stock, ni compte, ni historique |
+| Conteneur sur Vercel, sessions dans Redis | Vercel n'exécute pas PHP et ne garde pas le disque | Conteneurs en bêta ; une base Redis à relier ([détail](deploiement.md)) |
 | JavaScript natif, facultatif | Léger, cohabite avec jQuery | Des calculs de prix existent en double |
 
 ## État du projet
@@ -83,6 +84,7 @@ Un même parcours sert les deux : options courantes visibles, réglages experts 
 | Chat | Réponses automatiques, sans humain |
 | Blog | Articles de démonstration |
 | Stocks | Non repris |
+| Mise en ligne sur Vercel | Préparée et testée en conteneur local, pas encore déployée |
 
 ## À confirmer avec Nation Photo
 

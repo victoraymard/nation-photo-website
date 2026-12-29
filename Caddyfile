@@ -1,0 +1,31 @@
+{
+	admin off
+	frankenphp
+}
+
+:{$PORT:80} {
+	encode zstd gzip
+	header X-Content-Type-Options nosniff
+
+	# Fichiers du thème, servis sans PHP. s-maxage : durée dans le cache de Vercel. Une erreur 404 n'est pas gardée.
+	handle /themes/latente/assets/* {
+		root * /app
+		@code {
+			path *.css *.js
+			file
+		}
+		@media {
+			not path *.css *.js
+			file
+		}
+		header @media Cache-Control "public, max-age=86400, s-maxage=31536000"
+		header @code Cache-Control "public, max-age=0, s-maxage=31536000, must-revalidate"
+		file_server
+	}
+
+	# Tout le reste passe par public/index.php
+	handle {
+		root * /app/public
+		php_server
+	}
+}
