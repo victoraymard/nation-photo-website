@@ -120,3 +120,9 @@ php scripts/build-catalog.php
 
 - `concept-latente` : première proposition, conservée telle quelle
 - `main` : cette refonte, branche de référence
+
+## Licence
+
+Projet propriétaire, tous droits réservés : aucune réutilisation sans autorisation écrite. Voir [LICENSE](LICENSE).
+
+Smarty, les polices, les photos et la marque Nation Photo restent soumis aux droits de leurs titulaires.
