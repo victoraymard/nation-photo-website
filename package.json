@@ -2,6 +2,7 @@
   "name": "latente-prototype",
   "version": "0.1.0",
   "private": true,
+  "license": "UNLICENSED",
   "description": "Prototype de refonte e-commerce argentique, structure de thème PrestaShop (Smarty + SCSS)",
   "scripts": {
     "build": "sass --no-source-map --style=compressed themes/latente/_dev/scss/theme.scss themes/latente/assets/css/theme.css",
